@@ -1,0 +1,12 @@
+{
+  "id": "hydraulic-brake-flow",
+  "title": "Hydraulic braking system — how pressure flows",
+  "format": "flow",
+  "status": "ready",
+  "reference": true,
+  "topic": "Layout of the hydraulic braking system (BMEE213E Module 5, slides 41–48)",
+  "updatedAt": "2026-12-09T00:00:02.000Z",
+  "subject": "Automotive engineering",
+  "level": "Undergraduate",
+  "origin": "Hand-built reference"
+}

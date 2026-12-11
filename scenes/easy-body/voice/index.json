@@ -1,0 +1,31 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "steps": [
+    {
+      "file": "step-01.wav",
+      "seconds": 11.43,
+      "text": "Your body has many kinds of cells, and each has its own job. These are red blood cells. They are delivery trucks! They pick up oxygen from your lungs, and deliver it all over your body."
+    },
+    {
+      "file": "step-02.wav",
+      "seconds": 8.16,
+      "text": "White blood cells are the police. When a germ gets in, they chase it, catch it, and eat it! Just like the amoeba ate its food. Gulp!"
+    },
+    {
+      "file": "step-03.wav",
+      "seconds": 11.15,
+      "text": "Nerve cells are like telephone wires. If your finger touches something hot, a message zooms along the wire, all the way to your brain. And your brain says, ouch! Move your hand!"
+    },
+    {
+      "file": "step-04.wav",
+      "seconds": 10.39,
+      "text": "Muscle cells are like rubber bands. When the muscle gets short and fat, it pulls the bone, and your arm bends. When it relaxes, it gets long again. Try it yourself!"
+    },
+    {
+      "file": "step-05.wav",
+      "seconds": 8.01,
+      "text": "Red cells, white cells, nerve cells, and muscle cells. They're all different, and they all work together. And together, they make you!"
+    }
+  ]
+}

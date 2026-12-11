@@ -1,0 +1,12 @@
+{
+  "id": "cell-bacterium",
+  "title": "Bacteria: the simplest cells",
+  "format": "3d",
+  "status": "ready",
+  "reference": true,
+  "subject": "Biology",
+  "level": "School (toggle for senior classes)",
+  "origin": "Hand-built reference",
+  "topic": "A bacterium: no nucleus, a rotary motor, and doubling every twenty minutes",
+  "updatedAt": "2026-12-11T17:00:00.000Z"
+}

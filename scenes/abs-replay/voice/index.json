@@ -1,0 +1,31 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "steps": [
+    {
+      "file": "step-01.wav",
+      "seconds": 6.28,
+      "text": "Let's try that again. Same wet street, same speed. But this time, the car has anti-lock brakes."
+    },
+    {
+      "file": "step-02.wav",
+      "seconds": 5.75,
+      "text": "The pedestrian steps out. The driver panics, and stamps on the brake, just as hard as before."
+    },
+    {
+      "file": "step-03.wav",
+      "seconds": 15.56,
+      "text": "Slow motion again. This time the wheels slow down, but they never stop turning. Each time a wheel starts to lock, A B S eases the brake for a moment, then squeezes again. Look at the skid marks: short and broken, instead of long black lines."
+    },
+    {
+      "file": "step-04.wav",
+      "seconds": 8.65,
+      "text": "Because the tyres are still rolling, they still grip sideways. So when the driver steers, the car actually turns, and goes around the pedestrian."
+    },
+    {
+      "file": "step-05.wav",
+      "seconds": 10.32,
+      "text": "With A B S, the car stops in about thirteen metres instead of almost twenty, and the driver can steer while braking. That's why every new car has anti-lock brakes."
+    }
+  ]
+}

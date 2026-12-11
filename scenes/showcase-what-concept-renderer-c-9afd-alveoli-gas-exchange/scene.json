@@ -1,0 +1,46 @@
+{
+  "title": "Alveoli: gas exchange in the lungs",
+  "format": "2d",
+  "lessonId": "showcase-what-concept-renderer-c-9afd",
+  "status": "ready",
+  "topic": "Alveoli: gas exchange in the lungs",
+  "entry": {
+    "id": "alveoli-gas-exchange",
+    "subject": "Biology",
+    "level": "Class 10–11 (breathing and exchange of gases)",
+    "topic": "Alveoli: gas exchange in the lungs",
+    "format": "2d",
+    "why": "Students must see how oxygen gets from air into blood. Zoom from the airway (trachea → bronchi → bronchioles) into a cluster of alveoli like a bunch of grapes, then into one alveolus wrapped in a capillary network. Show inhaled air entering, O2 molecules diffusing across the thin wall into red blood cells (cells turning from blue to red along the capillary), CO2 diffusing out into the alveolus and being exhaled. Breathing cycle: alveoli gently inflate and deflate. Must look like a quality biology textbook illustration: smooth organic shapes, soft shading, real-looking blood cells.",
+    "steps": [
+      "Airways branch into tiny air sacs",
+      "A cluster of alveoli",
+      "One alveolus and its capillaries",
+      "Oxygen diffuses into the blood",
+      "Carbon dioxide diffuses out and is breathed out"
+    ],
+    "pages": [],
+    "selected": true,
+    "notes": ""
+  },
+  "id": "showcase-what-concept-renderer-c-9afd-alveoli-gas-exchange",
+  "updatedAt": "2026-12-09T17:25:24.639Z",
+  "sessionId": "15a5ddfc-435a-4c12-b8f0-5c2189b71b7c",
+  "summary": "The scene zooms in three steps: from the trachea and branching airways in the lungs, to a grape-like cluster of breathing alveoli covered in capillaries, to one alveolus cut open. In that last view, O₂ diffuses across the thin wall into single-file red blood cells (which turn from blue to red), CO₂ diffuses back into the alveolus and is breathed out, and the side panel shows partial pressures. It renders with no errors, and after four rounds of fixes every step's screenshot is free of overlapping or cut-off labels. The teacher should check that the partial pressures (NCERT Class 11 values: pO₂ 104 vs 40 mmHg, pCO₂ 45 vs 40 mmHg) match their syllabus. They should also tell the class that the blue/red colouring and the enlarged cells and molecules are conventions, not true scale; `notes.md` explains both.",
+  "history": [
+    {
+      "role": "ai",
+      "text": "The scene zooms in three steps: from the trachea and branching airways in the lungs, to a grape-like cluster of breathing alveoli covered in capillaries, to one alveolus cut open. In that last view, O₂ diffuses across the thin wall into single-file red blood cells (which turn from blue to red), CO₂ diffuses back into the alveolus and is breathed out, and the side panel shows partial pressures. It renders with no errors, and after four rounds of fixes every step's screenshot is free of overlapping or cut-off labels. The teacher should check that the partial pressures (NCERT Class 11 values: pO₂ 104 vs 40 mmHg, pCO₂ 45 vs 40 mmHg) match their syllabus. They should also tell the class that the blue/red colouring and the enlarged cells and molecules are conventions, not true scale; `notes.md` explains both.",
+      "at": 1796836328623
+    },
+    {
+      "role": "teacher",
+      "text": "The teacher says blood and gas both look like particles, so students have to work to imagine that red/blue packets are liquid blood and blue dots are gas. Rework every fluid: blood must be a continuous flowing LIQUID (use ctx.liquid inside the capillaries and vessels, with a gradient from blue to red along the capillary where oxygen is picked up, and surges travelling through it), and gases must be soft drifting MIST (ctx.gas) for inhaled air, O2 diffusing across the wall into the blood, and CO2 diffusing out. Keep the red blood cells only where they genuinely squeeze single-file through the capillary in the zoom-3 close-up, and float them inside the flowing liquid there. Re-read skills/scene-2d.md (the fluid section changed) and look at scenes/heart/scene.js for liquid usage. Also add more anatomical detail where it helps (alveolar wall texture, capillary network density). Check motion with node tools/record.mjs.",
+      "at": 1796836864563
+    },
+    {
+      "role": "ai",
+      "text": "Blood is now a continuous flowing liquid with travelling surges in every vessel and capillary, and the close-up capillary shades from blue to red where oxygen is picked up; red blood cells now appear only there, floating single file in the blood. Every gas is now soft mist (tidal air in the airways, swirling air in the alveolus, O₂ and CO₂ drifting across the wall), and I added detail: a denser capillary net, wall texture, type I and II cells, and capillaries cut across in the wall. The snapshots render with no errors, but I couldn't run `tools/record.mjs` (permission was denied), so live playback hasn't been watched to confirm the liquid and mist read as flowing.",
+      "at": 1796837124638
+    }
+  ]
+}

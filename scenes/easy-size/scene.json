@@ -1,0 +1,12 @@
+{
+  "id": "easy-size",
+  "title": "How small is a cell?",
+  "format": "3d",
+  "status": "ready",
+  "reference": true,
+  "subject": "Biology",
+  "level": "School (classes 5-8); switch for high school",
+  "origin": "Hand-built reference",
+  "topic": "Cell size for school: bricks, then every cell at true size inside one millimetre of a ruler",
+  "updatedAt": "2026-12-11T17:00:00.000Z"
+}

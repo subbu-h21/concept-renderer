@@ -1,0 +1,37 @@
+{
+  "title": "Simply supported beam: shear force and bending moment diagrams",
+  "format": "sim",
+  "lessonId": "showcase-what-concept-renderer-c-9afd",
+  "status": "ready",
+  "topic": "Simply supported beam: shear force and bending moment diagrams",
+  "entry": {
+    "id": "beam-sfd-bmd",
+    "subject": "Strength of materials",
+    "level": "Undergraduate (mechanics of solids)",
+    "topic": "Simply supported beam: shear force and bending moment diagrams",
+    "format": "sim",
+    "why": "Students struggle to connect the load on a beam to the SFD and BMD. Draw a simply supported beam (span 6 m) with a movable point load P at distance a and an optional UDL w. Below it, aligned to the same x-axis, draw the live SFD and BMD, the support reactions as arrows, and an exaggerated deflected shape. Sliders: P (0–50 kN), a (0.5–5.5 m), w (0–10 kN/m). HUD: RA, RB, Mmax and where it occurs. Show that BMD slope = shear force and Mmax occurs where SF crosses zero.",
+    "steps": [
+      "The beam, the load and the supports",
+      "Support reactions from equilibrium",
+      "Shear force diagram",
+      "Bending moment diagram",
+      "Add a UDL: straight lines become curves",
+      "Where is the maximum moment? Where shear is zero"
+    ],
+    "pages": [],
+    "selected": true,
+    "notes": ""
+  },
+  "id": "showcase-what-concept-renderer-c-9afd-beam-sfd-bmd",
+  "updatedAt": "2026-12-09T16:22:18.828Z",
+  "sessionId": "53b4248e-2919-46ee-aa63-baf6ae47a177",
+  "summary": "The scene shows a 6 m simply supported beam with a movable point load P and an optional full-span UDL w. Below the beam, on the same x-axis, it draws the reactions to scale, the live SFD and BMD, an exaggerated deflected shape, a moving tangent that shows dM/dx = V, and in the last step a marker where shear changes sign with M_max. The teacher should note that the w slider only does anything from step 5, that positive (sagging) moment is plotted above the axis, and that the deflected shape is only qualitative (no real EI); the snapshots render with no errors, and I checked the HUD values against hand calculations (defaults: R_A = 26.7 kN, R_B = 13.3 kN, M_max = 53.3 kN·m).",
+  "history": [
+    {
+      "role": "ai",
+      "text": "The scene shows a 6 m simply supported beam with a movable point load P and an optional full-span UDL w. Below the beam, on the same x-axis, it draws the reactions to scale, the live SFD and BMD, an exaggerated deflected shape, a moving tangent that shows dM/dx = V, and in the last step a marker where shear changes sign with M_max. The teacher should note that the w slider only does anything from step 5, that positive (sagging) moment is plotted above the axis, and that the deflected shape is only qualitative (no real EI); the snapshots render with no errors, and I checked the HUD values against hand calculations (defaults: R_A = 26.7 kN, R_B = 13.3 kN, M_max = 53.3 kN·m).",
+      "at": 1796833338815
+    }
+  ]
+}

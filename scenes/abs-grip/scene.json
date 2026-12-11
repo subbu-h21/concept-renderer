@@ -1,0 +1,12 @@
+{
+  "id": "abs-grip",
+  "title": "Grip and slip: why a locked wheel slides",
+  "format": "sim",
+  "status": "ready",
+  "reference": true,
+  "subject": "Automotive engineering",
+  "level": "School to engineering (toggle)",
+  "origin": "Hand-built reference · Burckhardt tyre model",
+  "topic": "Tyre grip rises with slip to a peak, then falls; a sliding tyre loses its sideways (steering) grip",
+  "updatedAt": "2026-12-10T08:30:00.000Z"
+}

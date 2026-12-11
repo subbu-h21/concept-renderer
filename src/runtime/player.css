@@ -1,0 +1,183 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #0b0e12;
+  overflow: hidden;
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  color: #e8ecf1;
+}
+#stage {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 40%, #1b2129 0%, #0b0e12 75%);
+}
+.cr-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  outline: none;
+}
+.cr-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 3D labels */
+.cr-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cr-leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.cr-leaders line {
+  stroke: rgba(232, 236, 241, 0.7);
+  stroke-width: 1.4;
+}
+.cr-leaders circle {
+  fill: #e8ecf1;
+}
+.cr-label {
+  --c: #e8ecf1;
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: rgba(14, 18, 23, 0.82);
+  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  color: var(--c);
+  font-size: clamp(13px, 1.25vw, 20px);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+  will-change: transform, opacity;
+}
+
+/* HUD: formulas and live values */
+.cr-hud {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  min-width: 220px;
+  max-width: 38%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(14, 18, 23, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  font-size: clamp(13px, 1.2vw, 19px);
+  pointer-events: none;
+}
+.cr-hud.empty {
+  display: none;
+}
+.cr-hud-row.math .katex-display {
+  margin: 4px 0;
+}
+.cr-hud-row.value {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+  align-items: baseline;
+  padding: 3px 0;
+}
+.cr-hud-row.value .k {
+  color: #9aa6b2;
+}
+.cr-hud-row.value .v {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  color: #ffb547;
+  text-align: right;
+  min-width: 4ch;
+}
+.cr-hud-row.value .u {
+  color: #9aa6b2;
+  font-size: 0.85em;
+}
+.cr-hud-row.note {
+  color: #9aa6b2;
+  font-size: 0.9em;
+  padding-top: 4px;
+}
+
+.cr-error {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(80, 16, 16, 0.92);
+  border: 1px solid #ff5d5d;
+  color: #ffdede;
+  font: 13px/1.45 'JetBrains Mono', monospace;
+  white-space: pre-wrap;
+  max-height: 40%;
+  overflow: auto;
+  z-index: 10;
+}
+
+/* pre-rendered clip layered over the live 3D view: vertical FOV matches the camera, so fit height */
+.cr-clip {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  width: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* classroom look (ctx.look({ classroom: true })): big, bright labels for school pupils */
+.cr-classroom .cr-label {
+  background: #fff;
+  color: #1b2733;
+  border: 3px solid var(--c);
+  border-radius: 14px;
+  padding: 6px 14px;
+  font-size: clamp(16px, 1.75vw, 30px);
+  font-weight: 700;
+  letter-spacing: 0;
+  box-shadow: 0 3px 10px rgba(20, 40, 60, 0.22);
+  backdrop-filter: none;
+}
+.cr-classroom .cr-leaders line {
+  stroke: #2a3947;
+  stroke-width: 3;
+}
+.cr-classroom .cr-leaders circle {
+  fill: #2a3947;
+  r: 6px;
+}
+.cr-classroom .cr-hud {
+  background: #fff;
+  border: 3px solid #2a3947;
+  color: #1b2733;
+  font-size: clamp(16px, 1.7vw, 28px);
+  font-weight: 700;
+  backdrop-filter: none;
+}
+.cr-classroom .cr-hud-row.value .k,
+.cr-classroom .cr-hud-row.value .u,
+.cr-classroom .cr-hud-row.note {
+  color: #3d4f60;
+  font-size: 1em;
+}
+.cr-classroom .cr-hud-row.value .v {
+  color: #d9480f;
+  font-family: inherit;
+  font-weight: 800;
+}

@@ -1,0 +1,12 @@
+{
+  "id": "abs-replay",
+  "title": "The same stop, with ABS",
+  "format": "3d",
+  "status": "ready",
+  "reference": true,
+  "subject": "Automotive engineering",
+  "level": "School to engineering (toggle)",
+  "origin": "Hand-built reference · Kenney + Quaternius CC0 models · Burckhardt tyre model + 3-phase ABS",
+  "topic": "With ABS the wheels keep turning: shorter stop, and the driver can steer around the hazard",
+  "updatedAt": "2026-12-10T09:00:00.000Z"
+}

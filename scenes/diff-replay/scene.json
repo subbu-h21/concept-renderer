@@ -1,0 +1,12 @@
+{
+  "id": "diff-replay",
+  "title": "The same corner, with a differential",
+  "format": "3d",
+  "status": "ready",
+  "reference": true,
+  "subject": "Automotive engineering",
+  "level": "School to engineering (toggle)",
+  "origin": "Hand-built reference",
+  "topic": "No skidding in the corner; the weakness on ice; the differential lock",
+  "updatedAt": "2026-12-10T14:00:00.000Z"
+}

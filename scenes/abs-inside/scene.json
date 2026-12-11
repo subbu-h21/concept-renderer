@@ -1,0 +1,12 @@
+{
+  "id": "abs-inside",
+  "title": "Inside the car: how ABS works",
+  "format": "3d",
+  "status": "ready",
+  "reference": true,
+  "subject": "Automotive engineering",
+  "level": "School to engineering (toggle)",
+  "origin": "Hand-built reference · Kenney CC0 car shell · Burckhardt tyre model + 3-phase ABS",
+  "topic": "Drivetrain, hydraulic brakes, wheel-speed sensors, control unit and valve block; release-hold-apply",
+  "updatedAt": "2026-12-10T09:30:00.000Z"
+}

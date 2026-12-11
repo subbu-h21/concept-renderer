@@ -1,0 +1,12 @@
+{
+  "id": "cell-amoeba",
+  "title": "The amoeba: one cell that does everything",
+  "format": "3d",
+  "status": "ready",
+  "reference": true,
+  "subject": "Biology",
+  "level": "School (toggle for senior classes)",
+  "origin": "Hand-built reference",
+  "topic": "How an amoeba crawls, hunts, swallows, digests, pumps out water and divides",
+  "updatedAt": "2026-12-11T06:00:00.000Z"
+}

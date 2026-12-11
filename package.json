@@ -1,0 +1,31 @@
+{
+  "name": "concept-renderer",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server/index.mjs",
+    "typecheck": "tsc --noEmit -p .",
+    "snap": "node tools/snap.mjs"
+  },
+  "dependencies": {
+    "camera-controls": "^3.1.2",
+    "elkjs": "^0.12.2",
+    "gsap": "^3.15.1",
+    "katex": "^0.19.1",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "playwright": "^1.65.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

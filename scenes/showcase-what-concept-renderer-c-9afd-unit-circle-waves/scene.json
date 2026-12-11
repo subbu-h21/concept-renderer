@@ -1,0 +1,36 @@
+{
+  "title": "From the unit circle to sine and cosine waves",
+  "format": "sim",
+  "lessonId": "showcase-what-concept-renderer-c-9afd",
+  "status": "ready",
+  "topic": "From the unit circle to sine and cosine waves",
+  "entry": {
+    "id": "unit-circle-waves",
+    "subject": "Mathematics",
+    "level": "Class 11 trigonometry",
+    "topic": "From the unit circle to sine and cosine waves",
+    "format": "sim",
+    "why": "Sine and cosine are projections of a point moving round the unit circle. Show the circle on the left with a rotating radius, the right-angled triangle (cos θ horizontal, sin θ vertical), and on the right the sine graph being traced as θ grows, with a dashed connector from the point to the curve. A later step adds the cosine graph (traced from the horizontal projection). Sliders: amplitude A (0.5–2) and frequency k (0.5–3) for y = A sin kθ in the final step. Show θ in degrees and radians in the HUD.",
+    "steps": [
+      "A point on the unit circle",
+      "Its height is sin θ",
+      "Unwrap the angle: the sine wave",
+      "Its horizontal position is cos θ",
+      "Stretch and squeeze: A sin kθ"
+    ],
+    "pages": [],
+    "selected": true,
+    "notes": ""
+  },
+  "id": "showcase-what-concept-renderer-c-9afd-unit-circle-waves",
+  "updatedAt": "2026-12-09T16:11:53.390Z",
+  "sessionId": "89b8ee75-9d92-4fd8-ba62-99a889dbd065",
+  "summary": "I've written the scene: it shows the unit circle on the left with a rotating radius and the right-angled triangle (sin θ vertical, cos θ horizontal), and the sine wave traced on the right, joined to P by a dashed line. Step 4 adds the cosine wave by swinging the cos leg up onto the y-axis, and step 5 switches to y = A sin kθ with the A and k sliders. The θ-axis on the graph is drawn slightly narrower than true scale so 0–2π fits on screen, and the sliders only change anything in step 5; the teacher should check that both of these are fine for the class (they are explained in `notes.md`).\n\nThe final screenshot check showed no runtime errors, and the steps and slider extremes rendered cleanly.",
+  "history": [
+    {
+      "role": "ai",
+      "text": "I've written the scene: it shows the unit circle on the left with a rotating radius and the right-angled triangle (sin θ vertical, cos θ horizontal), and the sine wave traced on the right, joined to P by a dashed line. Step 4 adds the cosine wave by swinging the cos leg up onto the y-axis, and step 5 switches to y = A sin kθ with the A and k sliders. The θ-axis on the graph is drawn slightly narrower than true scale so 0–2π fits on screen, and the sliders only change anything in step 5; the teacher should check that both of these are fine for the class (they are explained in `notes.md`).\n\nThe final screenshot check showed no runtime errors, and the steps and slider extremes rendered cleanly.",
+      "at": 1796832713388
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "steps": [
+    {
+      "file": "step-01.wav",
+      "seconds": 12.33,
+      "text": "This is not a drawing. This is a real human cell, scanned with an electron microscope. Every bump you can see is really there. Twenty of these, side by side, would be about one millimetre long."
+    },
+    {
+      "file": "step-02.wav",
+      "seconds": 8.94,
+      "text": "Turn it over, and take off the top. And look how busy it is inside! Every one of these shapes is a tiny machine, and each one has its own job."
+    },
+    {
+      "file": "step-03.wav",
+      "seconds": 13.89,
+      "text": "In the middle is the nucleus. Think of it as the library. It's packed with D N A, the instructions for building all of you. If you could pull the D N A out of just one cell, and stretch it, it would be about as long as you are tall."
+    },
+    {
+      "file": "step-04.wav",
+      "seconds": 11.87,
+      "text": "Copies of those instructions leave the nucleus, and travel into this blue maze, called the E R. This is the factory floor. Here, the cell reads the instructions, and builds proteins."
+    },
+    {
+      "file": "step-05.wav",
+      "seconds": 11.56,
+      "text": "Next, the new proteins arrive at the yellow part. The Golgi body. Think of it as the post office. It finishes them, packs them into little bubbles, and decides where each one should go."
+    },
+    {
+      "file": "step-06.wav",
+      "seconds": 11.33,
+      "text": "Then the packages are sent out. Fine tubes run all through the cell, like roads. The packages ride along them, out to the skin of the cell, where they open, and let their cargo out."
+    },
+    {
+      "file": "step-07.wav",
+      "seconds": 12.97,
+      "text": "All this work needs energy. And it comes from these. The mitochondria. They are power stations. They take in sugar, and the oxygen you breathe, and turn them into energy. This one cell has hundreds of them."
+    },
+    {
+      "file": "step-08.wav",
+      "seconds": 9.0,
+      "text": "Now explore it yourself. Drag the slider to slice down through the cell, turn it around, and zoom in. Remember. Everything you see here is real."
+    }
+  ]
+}

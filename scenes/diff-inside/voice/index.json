@@ -1,0 +1,51 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "steps": [
+    {
+      "file": "step-01.wav",
+      "seconds": 10.55,
+      "text": "Here is the back axle of a car, seen from behind. The shaft from the engine comes in at the front. And this round bulge in the middle is the differential. Let's open it up."
+    },
+    {
+      "file": "step-02.wav",
+      "seconds": 6.79,
+      "text": "Undo the bolts, pull off the cover, and there it is. A large gear, with a steel cage bolted to its side."
+    },
+    {
+      "file": "step-03.wav",
+      "seconds": 9.76,
+      "text": "Let's take the whole housing away. The small gear, on the end of the engine's shaft, is the pinion. It drives the big ring gear. And the ring gear turns the cage."
+    },
+    {
+      "file": "step-04.wav",
+      "seconds": 14.14,
+      "text": "Now let's pull everything apart. Inside the cage there's a steel pin, with two planet gears, that spin freely on it. And on each side, a side gear. The blue one drives the left wheel. The orange one drives the right."
+    },
+    {
+      "file": "step-05.wav",
+      "seconds": 15.36,
+      "text": "Put it back together, and follow the power. The pinion turns the ring gear. That swings the drive round a corner, out towards the wheels. And because the ring gear is so much bigger, it turns nearly four times slower, but pushes nearly four times harder."
+    },
+    {
+      "file": "step-06.wav",
+      "seconds": 14.92,
+      "text": "First, driving straight. The ring gear carries the cage round. The cage carries the pin, and the planets push both side gears equally. Look at the planets. They are not spinning on their pin. Everything turns together, like one solid block."
+    },
+    {
+      "file": "step-07.wav",
+      "seconds": 13.6,
+      "text": "Now, a left turn. The left wheel slows down, so the planets start to roll around the slower blue gear. And as they roll, they push the orange gear faster. Exactly what the left wheel loses, the right wheel gains."
+    },
+    {
+      "file": "step-08.wav",
+      "seconds": 10.1,
+      "text": "Take it to the extreme, and stop the left wheel completely. The planets roll all the way around the blue gear, and the right wheel now turns twice as fast as the cage."
+    },
+    {
+      "file": "step-09.wav",
+      "seconds": 4.85,
+      "text": "Now it's your turn. Drag the slider to steer left and right, and watch the planets."
+    }
+  ]
+}

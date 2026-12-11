@@ -1,0 +1,41 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "steps": [
+    {
+      "file": "step-01.wav",
+      "seconds": 10.53,
+      "text": "Meet the amoeba. It lives in pond water, and it's made of just one cell. It has no legs, so it crawls by pushing out parts of its own body, and then flowing into them."
+    },
+    {
+      "file": "step-02.wav",
+      "seconds": 16.53,
+      "text": "Look inside. There's no brain, no eyes, no stomach. A thin skin, called the membrane, holds in a jelly, called cytoplasm. The purple ball is the nucleus, which is in charge of everything. And those arms are called pseudopods. It means, false feet."
+    },
+    {
+      "file": "step-03.wav",
+      "seconds": 9.21,
+      "text": "Here comes dinner. A smaller creature, green with algae. The amoeba can't see it. But it can taste chemicals in the water, and it begins to reach out."
+    },
+    {
+      "file": "step-04.wav",
+      "seconds": 9.76,
+      "text": "It has no mouth. So it simply flows around its prey, from every side, until the edges meet. And now its dinner is trapped, in a bubble, inside its own body."
+    },
+    {
+      "file": "step-05.wav",
+      "seconds": 9.9,
+      "text": "It has no stomach either. Little bags of digestive juice empty into the bubble. The food breaks down into tiny pieces, and those pieces feed the whole cell."
+    },
+    {
+      "file": "step-06.wav",
+      "seconds": 12.22,
+      "text": "But there's a danger. Pond water keeps leaking in, through the skin. Without help, the amoeba would swell up, and burst. So it has a pump. It slowly fills with the extra water, and then, squirts it out."
+    },
+    {
+      "file": "step-07.wav",
+      "seconds": 9.99,
+      "text": "And when it has eaten enough, it does something amazing. It copies its instructions, the nucleus divides, and the whole body pulls apart. One amoeba, becomes two."
+    }
+  ]
+}

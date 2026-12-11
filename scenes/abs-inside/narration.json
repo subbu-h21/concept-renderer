@@ -1,0 +1,14 @@
+{
+  "steps": [
+    "Now let's look inside the car, and see how anti-lock brakes actually work.",
+    "Here is the engine and the gearbox. The long transmission shaft carries the power back to the rear axle, which turns the rear wheels.",
+    "When the driver presses the brake pedal, the master cylinder pushes brake fluid through these pipes, to all four wheels. At each wheel, a caliper squeezes a disc, and that slows the wheel down.",
+    "In a panic stop without A B S, the pressure is so high that the wheels stop turning, while the car is still moving. Listen. That screech is rubber sliding over the road, leaving black marks behind.",
+    "It can be even worse. Under hard braking, the back of the car gets lighter, so the rear wheels lock first. Watch the rear left wheel lock, while the others keep turning. Then the rear right. With no grip left at the back, the rear of the car slides away, and the whole car turns sideways. The driver has lost control.",
+    "A B S adds three things. A speed sensor at every wheel. A small computer, the control unit. And a valve block, which can hold or release the brake pressure to each wheel separately.",
+    "Each sensor counts the teeth on a ring that turns with the wheel. So the computer always knows how fast every wheel is spinning, and compares it with the speed of the car.",
+    "When a wheel slows down much faster than the car, it is about to lock. The computer releases that wheel's pressure, holds it, then applies it again. Release, hold, apply. Over and over.",
+    "Let's watch one brake up close. When the valve applies pressure, the pistons push the brake pads together, and they clamp the spinning disc. When the valve releases, the pads let go for a moment, and the wheel speeds up again. Clamp. Let go. Clamp again.",
+    "At real speed, this happens up to fifteen times a second. The driver feels it as a buzzing in the pedal. The wheels never stop turning, so the car keeps its grip, and can still be steered."
+  ]
+}

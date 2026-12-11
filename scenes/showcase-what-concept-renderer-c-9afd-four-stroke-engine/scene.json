@@ -1,0 +1,37 @@
+{
+  "title": "Four-stroke petrol engine",
+  "format": "3d",
+  "lessonId": "showcase-what-concept-renderer-c-9afd",
+  "status": "ready",
+  "topic": "Four-stroke petrol engine",
+  "entry": {
+    "id": "four-stroke-engine",
+    "subject": "Mechanical engineering",
+    "level": "Undergraduate / ITI (IC engines)",
+    "topic": "Four-stroke petrol engine",
+    "format": "3d",
+    "why": "Single cylinder cut in half (section view): piston, connecting rod, crankshaft with counterweight, intake and exhaust valves driven by a camshaft at half crank speed, spark plug. All motion from one crank angle (0–720°) with correct slider-crank kinematics. Fresh mixture blue, compressed mixture brighter, combustion orange flash, exhaust grey particles. Valve timing correct (intake open on intake stroke, exhaust open on exhaust stroke).",
+    "steps": [
+      "The engine in section",
+      "Intake stroke: piston down, intake valve open",
+      "Compression stroke: both valves closed",
+      "Power stroke: spark, gas pushes piston down",
+      "Exhaust stroke: exhaust valve open",
+      "Two crank turns per cycle: camshaft at half speed"
+    ],
+    "pages": [],
+    "selected": true,
+    "notes": ""
+  },
+  "id": "showcase-what-concept-renderer-c-9afd-four-stroke-engine",
+  "updatedAt": "2026-12-09T16:22:25.589Z",
+  "sessionId": "2606218e-100f-4391-911f-eb90cadaa62b",
+  "summary": "The scene shows a single-cylinder DOHC petrol engine cut in half, with every part moved by one crank angle using exact slider-crank kinematics: piston, connecting rod, counterweighted crank, belt-driven cams at half speed, valves with real timing and overlap, and gas that goes blue, bright, orange, then grey as it moves through the four strokes, ending with a rear view of the 18- and 36-tooth sprockets. Please check that you're comfortable with the simplifications listed in `notes.md` before class: the spark fires at TDC (real engines fire 10–30° earlier), valve lift is exaggerated by about 40%, the pressures come from a simple model, and the gas-force arrows become very short late in the power stroke because they are drawn to scale.",
+  "history": [
+    {
+      "role": "ai",
+      "text": "The scene shows a single-cylinder DOHC petrol engine cut in half, with every part moved by one crank angle using exact slider-crank kinematics: piston, connecting rod, counterweighted crank, belt-driven cams at half speed, valves with real timing and overlap, and gas that goes blue, bright, orange, then grey as it moves through the four strokes, ending with a rear view of the 18- and 36-tooth sprockets. Please check that you're comfortable with the simplifications listed in `notes.md` before class: the spark fires at TDC (real engines fire 10–30° earlier), valve lift is exaggerated by about 40%, the pressures come from a simple model, and the gas-force arrows become very short late in the power stroke because they are drawn to scale.",
+      "at": 1796833345581
+    }
+  ]
+}

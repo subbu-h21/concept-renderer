@@ -1,0 +1,36 @@
+{
+  "title": "Projectile motion",
+  "format": "sim",
+  "lessonId": "showcase-what-concept-renderer-c-9afd",
+  "status": "ready",
+  "topic": "Projectile motion",
+  "entry": {
+    "id": "projectile-motion",
+    "subject": "Physics",
+    "level": "Class 11 (CBSE/ISC, JEE foundation)",
+    "topic": "Projectile motion",
+    "format": "sim",
+    "why": "Students must see that horizontal velocity stays constant while vertical velocity changes linearly, and how angle and speed change range and height. Sliders: launch speed u (5–40 m/s), angle θ (5–85°), gravity g (Earth 9.8 / Moon 1.6 via slider 1.6–9.8). Draw the parabola with a ball moving along it, velocity component arrows (vx constant, vy shrinking then reversing), dotted ghost trajectory of the 45° launch for comparison, and live R = u²sin2θ/g, H = u²sin²θ/2g, T = 2u sinθ/g in the HUD.",
+    "steps": [
+      "Launch: velocity splits into u cosθ and u sinθ",
+      "Horizontal velocity never changes",
+      "Vertical velocity falls to zero at the top",
+      "Range, height and time of flight",
+      "Complementary angles give the same range"
+    ],
+    "pages": [],
+    "selected": true,
+    "notes": ""
+  },
+  "id": "showcase-what-concept-renderer-c-9afd-projectile-motion",
+  "updatedAt": "2026-12-09T16:11:35.057Z",
+  "sessionId": "9c29d349-aa27-48e5-b34b-262ce03a31b1",
+  "summary": "The scene is built in five steps: launch with u split into u cos θ and u sin θ, then snapshots at equal time steps showing that vₓ stays the same while vᵧ shrinks to zero at the top and reverses, then R and H marked on the drawing with the dotted 45° path and live R, H and T in the panel, and finally θ next to 90° − θ landing at the same point; it renders with no errors at every step and at each slider's minimum and maximum. Please check that the distance scale on the axes jumps between round values (it changes from 50 m to 500 m when you switch from Earth to Moon gravity), so students should read the axis numbers rather than judge by the size of the curve, and the velocity arrows are drawn smaller for launch speeds above about 17 m/s so they stay on screen (both points are in `notes.md`).",
+  "history": [
+    {
+      "role": "ai",
+      "text": "The scene is built in five steps: launch with u split into u cos θ and u sin θ, then snapshots at equal time steps showing that vₓ stays the same while vᵧ shrinks to zero at the top and reverses, then R and H marked on the drawing with the dotted 45° path and live R, H and T in the panel, and finally θ next to 90° − θ landing at the same point; it renders with no errors at every step and at each slider's minimum and maximum. Please check that the distance scale on the axes jumps between round values (it changes from 50 m to 500 m when you switch from Earth to Moon gravity), so students should read the axis numbers rather than judge by the size of the curve, and the velocity arrows are drawn smaller for launch speeds above about 17 m/s so they stay on screen (both points are in `notes.md`).",
+      "at": 1796832695056
+    }
+  ]
+}

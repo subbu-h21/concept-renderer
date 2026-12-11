@@ -1,0 +1,43 @@
+{
+  "title": "Disc brake: construction, and fixed vs floating (sliding/swinging) caliper",
+  "format": "3d",
+  "lessonId": "fallsem2026-27-vl-bmee213e-00100-6c90",
+  "status": "ready",
+  "topic": "Disc brake: construction, and fixed vs floating (sliding/swinging) caliper",
+  "entry": {
+    "id": "disc-brake-calipers",
+    "topic": "Disc brake: construction, and fixed vs floating (sliding/swinging) caliper",
+    "format": "3d",
+    "why": "Caliper types differ only in how the body moves relative to the rotor: opposed pistons in a fixed caliper versus a single piston that slides or swings the caliper to pull in the outer pad. This needs 3D motion to see. Show the rotor, hub, pads, piston and caliper, then clamping in each type, plus a cutaway to explain why disc brakes cool better than drums.",
+    "pages": [
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "steps": [
+      "Rotor, hub, caliper and pads",
+      "Fixed caliper: opposed pistons clamp",
+      "Sliding caliper: reaction pulls the outer pad",
+      "Swinging caliper on a fulcrum pin",
+      "Exposed rotor: heat dissipation vs drum"
+    ],
+    "selected": true,
+    "notes": ""
+  },
+  "id": "fallsem2026-27-vl-bmee213e-00100-6c90-disc-brake-calipers",
+  "updatedAt": "2026-12-09T13:37:58.301Z",
+  "sessionId": "2e909b80-0b45-4090-8f0d-8175c1408992",
+  "summary": "The scene shows the rotor, hub, pads and a half-section caliper, then clamping in a fixed caliper (two opposed pistons), a sliding caliper (a red arrow for the force on the piston and a violet one for the reaction that moves the body on its guide pins), and a swinging caliper on a fulcrum pin with a tapered outer pad, and ends with a cut-away drum next to the air-cooled rotor to explain why discs cool better. It renders with no errors and I checked the final screenshots, but please check that the swinging caliper's pin position (below the bore, inboard) fits your slide 34 diagram, and note that the pad clearance and swing angle are deliberately exaggerated (this is stated in `notes.md`).",
+  "history": [
+    {
+      "role": "ai",
+      "text": "The scene shows the rotor, hub, pads and a half-section caliper, then clamping in a fixed caliper (two opposed pistons), a sliding caliper (a red arrow for the force on the piston and a violet one for the reaction that moves the body on its guide pins), and a swinging caliper on a fulcrum pin with a tapered outer pad, and ends with a cut-away drum next to the air-cooled rotor to explain why discs cool better. It renders with no errors and I checked the final screenshots, but please check that the swinging caliper's pin position (below the bore, inboard) fits your slide 34 diagram, and note that the pad clearance and swing angle are deliberately exaggerated (this is stated in `notes.md`).",
+      "at": 1796823478300
+    }
+  ],
+  "subject": "Automotive engineering",
+  "level": "Undergraduate",
+  "origin": "Generated from uploaded PDF"
+}

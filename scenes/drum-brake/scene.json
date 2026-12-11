@@ -1,0 +1,12 @@
+{
+  "id": "drum-brake",
+  "title": "Drum brake — leading and trailing shoes",
+  "format": "3d",
+  "status": "ready",
+  "reference": true,
+  "topic": "Drum brakes (BMEE213E Module 5, slides 27–30)",
+  "updatedAt": "2026-12-09T00:00:00.000Z",
+  "subject": "Automotive engineering",
+  "level": "Undergraduate",
+  "origin": "Hand-built reference"
+}

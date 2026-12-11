@@ -1,0 +1,36 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "steps": [
+    {
+      "file": "step-01.wav",
+      "seconds": 10.66,
+      "text": "Everything alive is made of cells. Plants, animals, and you! A wall is made of lots of bricks. And in the same way, your body is made of lots and lots of cells."
+    },
+    {
+      "file": "step-02.wav",
+      "seconds": 13.07,
+      "text": "So how small is a cell? Look at a ruler. Find one millimetre. It's the tiny gap between two lines. Now, let's zoom right in. Do you know how many skin cells can fit in that little gap? Let's count. About twenty!"
+    },
+    {
+      "file": "step-03.wav",
+      "seconds": 12.49,
+      "text": "Cells come in many sizes. This one is an amoeba. For a cell, it's really big. But look! Even the amoeba is smaller than one millimetre. If you saw one for real, it would be just a tiny speck."
+    },
+    {
+      "file": "step-04.wav",
+      "seconds": 12.19,
+      "text": "Other cells are much smaller. Let's zoom in again. These are our skin cells. And above them, a white blood cell, and a red blood cell. You could fit more than a hundred red blood cells in one millimetre."
+    },
+    {
+      "file": "step-05.wav",
+      "seconds": 8.24,
+      "text": "And even smaller, are bacteria. Can you see them, next to the red blood cell? Five hundred of them, in a row, would fit in one millimetre."
+    },
+    {
+      "file": "step-06.wav",
+      "seconds": 11.37,
+      "text": "Now, let's zoom all the way back out. Where did they all go? They're still there! The amoeba is just a speck. And all the others are too small for your eyes to see. That's why we need a microscope."
+    }
+  ]
+}

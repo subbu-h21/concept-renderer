@@ -1,0 +1,31 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "steps": [
+    {
+      "file": "step-01.wav",
+      "seconds": 14.34,
+      "text": "This is a bacterium. If there are many, we say, bacteria. They are the smallest living cells. They live in the soil, in water, in the air, and even inside you. Most have a strong wall, and some have tails, which spin to make them swim."
+    },
+    {
+      "file": "step-02.wav",
+      "seconds": 10.51,
+      "text": "Look carefully inside. Something is missing! There's no nucleus. A bacterium has no boss. Its instructions, called D N A, just float around in the middle."
+    },
+    {
+      "file": "step-03.wav",
+      "seconds": 8.64,
+      "text": "Are bacteria bad? No! Most of them help us. Put a few good bacteria into warm milk, wait for a few hours, and they turn it into curd!"
+    },
+    {
+      "file": "step-04.wav",
+      "seconds": 10.46,
+      "text": "But a few bacteria are bad. We call them germs, and they can make us sick. They sit on our hands, and we can't even see them. So, wash your hands with soap. And away they go!"
+    },
+    {
+      "file": "step-05.wav",
+      "seconds": 12.06,
+      "text": "Bacteria multiply very, very fast. One becomes two, in just twenty minutes. Two become four. Four become eight. Then sixteen. Then thirty two! That's why we keep our food clean."
+    }
+  ]
+}

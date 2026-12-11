@@ -1,0 +1,36 @@
+{
+  "title": "Planetary (epicyclic) gear set",
+  "format": "3d",
+  "lessonId": "showcase-what-concept-renderer-c-9afd",
+  "status": "ready",
+  "topic": "Planetary (epicyclic) gear set",
+  "entry": {
+    "id": "planetary-gears",
+    "subject": "Mechanical engineering",
+    "level": "Undergraduate (theory of machines / automotive transmissions)",
+    "topic": "Planetary (epicyclic) gear set",
+    "format": "3d",
+    "why": "Sun, three planets, ring gear and carrier using real involute gears that mesh correctly (sun 24 teeth, planets 18, ring 60). Colour each member. Step through the three classic configurations — ring fixed (sun in, carrier out: reduction), sun fixed (overdrive), carrier fixed (reverse) — with the fixed member shown locked, input/output arrows, and the Willis equation and resulting ratio in the HUD.",
+    "steps": [
+      "Sun, planets, ring and carrier",
+      "Ring held: reduction",
+      "Sun held: overdrive",
+      "Carrier held: reverse",
+      "Where it is used: automatic gearboxes and hub gears"
+    ],
+    "pages": [],
+    "selected": true,
+    "notes": ""
+  },
+  "id": "showcase-what-concept-renderer-c-9afd-planetary-gears",
+  "updatedAt": "2026-12-09T16:18:42.372Z",
+  "sessionId": "e51504a3-2400-40a0-90ef-78a822d5858c",
+  "summary": "The scene shows a planetary set with involute teeth that mesh correctly (sun 24, three planets 18, internal ring 60), each member in its own colour, stepping through ring held (reduction 3.5), sun held (overdrive 0.714) and carrier held (reverse −2.5), then direct drive (1:1) with uses. Each step shows hatched jaws locking the held member, orange IN and green OUT rotation arrows, and the Willis equation, ratio and rpm values in the HUD. The renders came back with no runtime errors after two rounds of fixes. Please double-check two things: in the overdrive step the HUD writes the ratio as i = ω_c/ω_r = 0.714 (input over output), and the rpm figures assume a nominal 1000 rpm input while the on-screen spin is slowed for viewing.",
+  "history": [
+    {
+      "role": "ai",
+      "text": "The scene shows a planetary set with involute teeth that mesh correctly (sun 24, three planets 18, internal ring 60), each member in its own colour, stepping through ring held (reduction 3.5), sun held (overdrive 0.714) and carrier held (reverse −2.5), then direct drive (1:1) with uses. Each step shows hatched jaws locking the held member, orange IN and green OUT rotation arrows, and the Willis equation, ratio and rpm values in the HUD. The renders came back with no runtime errors after two rounds of fixes. Please double-check two things: in the overdrive step the HUD writes the ratio as i = ω_c/ω_r = 0.714 (input over output), and the rpm figures assume a nominal 1000 rpm input while the on-screen spin is slowed for viewing.",
+      "at": 1796833122371
+    }
+  ]
+}

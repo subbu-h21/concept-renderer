@@ -1,0 +1,31 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "steps": [
+    {
+      "file": "step-01.wav",
+      "seconds": 11.84,
+      "text": "Here is something you know. One grain of table salt. And next to it, an amoeba. A whole living creature, made of just one cell. It's one of the few cells you can just about see with your own eyes."
+    },
+    {
+      "file": "step-02.wav",
+      "seconds": 13.95,
+      "text": "Now let's zoom in, until the salt is far behind us. This green box is a plant cell, from a leaf. And beside it, a cell from the inside of your own cheek. About ten of these would fit across the full stop at the end of a sentence."
+    },
+    {
+      "file": "step-03.wav",
+      "seconds": 12.04,
+      "text": "Keep going. Now we've reached your blood. A white blood cell, which fights germs. And red blood cells, which carry oxygen. One tiny drop of blood holds about five million of the red ones."
+    },
+    {
+      "file": "step-04.wav",
+      "seconds": 9.71,
+      "text": "And down here, smaller still, are bacteria. Each one is a complete living thing. So small, that a thousand of them would fit on the cut end of a single hair."
+    },
+    {
+      "file": "step-05.wav",
+      "seconds": 10.73,
+      "text": "So cells come in very different sizes, from an amoeba, right down to a bacterium. But every single one of them is alive. Let's look inside. And we'll start with the amoeba."
+    }
+  ]
+}

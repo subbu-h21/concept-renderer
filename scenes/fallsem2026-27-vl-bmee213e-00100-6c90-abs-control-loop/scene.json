@@ -1,0 +1,53 @@
+{
+  "title": "ABS: components, control loop and pressure modulation phases",
+  "format": "flow",
+  "lessonId": "fallsem2026-27-vl-bmee213e-00100-6c90",
+  "status": "ready",
+  "topic": "ABS: components, control loop and pressure modulation phases",
+  "entry": {
+    "id": "abs-control-loop",
+    "topic": "ABS: components, control loop and pressure modulation phases",
+    "format": "flow",
+    "why": "ABS is a sense → decide → modulate loop repeating 4–10 times per second. Show wheel speed sensors → ECU → hydraulic modulator solenoid valves → wheel cylinder, cycling through pressure build-up, hold and reduction (return pump and accumulator) as the wheel nears lock, with a wheel-speed vs vehicle-speed trace.",
+    "pages": [
+      35,
+      36,
+      37,
+      38
+    ],
+    "steps": [
+      "Purpose: avoid wheel lock and keep steering",
+      "Components: sensors, ECU, modulator",
+      "Pressure build-up (valve open)",
+      "Impending lock detected",
+      "Pressure hold and reduction",
+      "Cycle repeats 4–10 Hz"
+    ],
+    "selected": true,
+    "notes": ""
+  },
+  "id": "fallsem2026-27-vl-bmee213e-00100-6c90-abs-control-loop",
+  "updatedAt": "2026-12-09T13:49:02.902Z",
+  "sessionId": "cdefb299-b321-4e4c-8337-b0f89d7aee2e",
+  "summary": "The scene shows the ABS loop as a ring: master cylinder → inlet valve → wheel cylinder → outlet valve → accumulator + pump → back to the master cylinder, with the wheel speed sensor and ECU in the middle. Under it is an illustrative plot of vehicle speed, wheel speed and pressure (with a coloured build/hold/reduce strip) and a panel showing valve, solenoid and pump states. It steps from a locked wheel without ABS, through build-up, impending lock, and hold then reduce, to the cycle repeating at about 5 Hz.\n\nBefore class, please double-check:\n- **Valve layout:** slide 75 describes one 3/3 solenoid valve with an upper and a lower valve, but the scene shows it as a separate inlet valve and outlet valve, with solenoid current given only as \"0 A / half / full\".\n- **Timing of ABS action:** the scene has ABS act *before* the wheel locks, as slide 69 says, not \"as soon as the wheel locks\" as slide 75 words it.\n- **Plot values:** the numbers (80 km/h, about 0.57 g, 90 bar peak) are made up to match the shape of the slide-76 graph, not measured data. `notes.md` explains all three points.\n\nThe last render after one small font-size change ran with no errors, but I didn't re-inspect those images; the round before it looked clean.",
+  "history": [
+    {
+      "role": "ai",
+      "text": "The scene shows the ABS loop as a ring: master cylinder → inlet valve → wheel cylinder → outlet valve → accumulator + pump → back to the master cylinder, with the wheel speed sensor and ECU in the middle. Under it is an illustrative plot of vehicle speed, wheel speed and pressure (with a coloured build/hold/reduce strip) and a panel showing valve, solenoid and pump states. It steps from a locked wheel without ABS, through build-up, impending lock, and hold then reduce, to the cycle repeating at about 5 Hz.\n\nBefore class, please double-check:\n- **Valve layout:** slide 75 describes one 3/3 solenoid valve with an upper and a lower valve, but the scene shows it as a separate inlet valve and outlet valve, with solenoid current given only as \"0 A / half / full\".\n- **Timing of ABS action:** the scene has ABS act *before* the wheel locks, as slide 69 says, not \"as soon as the wheel locks\" as slide 75 words it.\n- **Plot values:** the numbers (80 km/h, about 0.57 g, 90 bar peak) are made up to match the shape of the slide-76 graph, not measured data. `notes.md` explains all three points.\n\nThe last render after one small font-size change ran with no errors, but I didn't re-inspect those images; the round before it looked clean.",
+      "at": 1796823907003
+    },
+    {
+      "role": "teacher",
+      "text": "Write the name of each phase (build-up, hold, reduce) directly on the coloured bar above the chart, and make the chart a bit taller.",
+      "at": 1796823963973
+    },
+    {
+      "role": "ai",
+      "text": "The coloured bar above the chart is now thicker and each block carries its name (\"build-up\", \"hold\", \"reduce\"), appearing as the cursor reaches it, and the chart is about 25% taller. To make the names fit, I slowed the cycle shown from 5 Hz (0.2 s) to 4 Hz (0.25 s), still within the source's 4–10 Hz, and cut the time axis to 0–0.75 s. I also moved the line legend to the bottom right and pulled the loop diagram slightly tighter to make room; the step 6 caption and `notes.md` now say 4 Hz.",
+      "at": 1796824142902
+    }
+  ],
+  "subject": "Automotive engineering",
+  "level": "Undergraduate",
+  "origin": "Generated from uploaded PDF"
+}

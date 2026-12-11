@@ -1,0 +1,12 @@
+{
+  "id": "cell-human",
+  "title": "Inside a real human cell",
+  "format": "3d",
+  "status": "ready",
+  "reference": true,
+  "subject": "Biology",
+  "level": "School (toggle for senior classes)",
+  "origin": "Hand-built reference",
+  "topic": "A real human cell scanned by electron microscope: nucleus, ER, Golgi, microtubules, mitochondria",
+  "updatedAt": "2026-12-11T07:00:00.000Z"
+}

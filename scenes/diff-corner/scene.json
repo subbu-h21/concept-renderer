@@ -1,0 +1,12 @@
+{
+  "id": "diff-corner",
+  "title": "Why a car needs a differential",
+  "format": "3d",
+  "status": "ready",
+  "reference": true,
+  "subject": "Automotive engineering",
+  "level": "School to engineering (toggle)",
+  "origin": "Hand-built reference",
+  "topic": "In a corner the outer wheel travels further; a solid axle makes the tyres scrub and skid",
+  "updatedAt": "2026-12-10T14:00:00.000Z"
+}

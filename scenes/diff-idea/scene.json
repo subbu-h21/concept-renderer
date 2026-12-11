@@ -1,0 +1,12 @@
+{
+  "id": "diff-idea",
+  "title": "The idea: one gear between two bars",
+  "format": "3d",
+  "status": "ready",
+  "reference": true,
+  "subject": "Automotive engineering",
+  "level": "School to engineering (toggle)",
+  "origin": "Hand-built reference",
+  "topic": "A gear between two toothed bars averages their movement; bent into rings it becomes a differential",
+  "updatedAt": "2026-12-10T14:00:00.000Z"
+}

@@ -1,0 +1,36 @@
+{
+  "title": "VSEPR: shapes of molecules",
+  "format": "3d",
+  "lessonId": "showcase-what-concept-renderer-c-9afd",
+  "status": "ready",
+  "topic": "VSEPR: shapes of molecules",
+  "entry": {
+    "id": "vsepr-shapes",
+    "subject": "Chemistry",
+    "level": "Class 11 (chemical bonding)",
+    "topic": "VSEPR: shapes of molecules",
+    "format": "3d",
+    "why": "Electron-pair repulsion decides 3D shape — impossible to see on paper. Build ball-and-stick molecules with correctly coloured atoms (C dark grey, H white, N blue, O red) and translucent lone-pair lobes. Step through CH4 (tetrahedral, 109.5°), NH3 (trigonal pyramidal, 107°), H2O (bent, 104.5°) and CO2 (linear, 180°), morphing between them, with a bond-angle arc and label, and slow rotation so depth is obvious.",
+    "steps": [
+      "Methane: four bond pairs → tetrahedral",
+      "Ammonia: one lone pair squeezes the angle",
+      "Water: two lone pairs → bent",
+      "Carbon dioxide: two double bonds → linear",
+      "Compare the angles"
+    ],
+    "pages": [],
+    "selected": true,
+    "notes": ""
+  },
+  "id": "showcase-what-concept-renderer-c-9afd-vsepr-shapes",
+  "updatedAt": "2026-12-09T16:17:10.930Z",
+  "sessionId": "4a61bdc3-f76a-4204-8916-5b2ea649bead",
+  "summary": "The scene morphs one ball-and-stick molecule from CH₄ (tetrahedral, 109.5°) to NH₃ (trigonal pyramidal, 107°), then H₂O (bent, 104.5°) and CO₂ (linear, 180°), and ends with all four side by side and their angles. Each step has translucent violet lone-pair lobes, a live bond-angle arc and label, and a slow back-and-forth turn; the final snapshots rendered with no errors and showed nothing wrong. Please check that the lone-pair lobes and the ~114° gap between water's two lone pairs are drawn schematically (noted in `notes.md`), and that the labels under the four comparison molecules sit a little to the right of each molecule.",
+  "history": [
+    {
+      "role": "ai",
+      "text": "The scene morphs one ball-and-stick molecule from CH₄ (tetrahedral, 109.5°) to NH₃ (trigonal pyramidal, 107°), then H₂O (bent, 104.5°) and CO₂ (linear, 180°), and ends with all four side by side and their angles. Each step has translucent violet lone-pair lobes, a live bond-angle arc and label, and a slow back-and-forth turn; the final snapshots rendered with no errors and showed nothing wrong. Please check that the lone-pair lobes and the ~114° gap between water's two lone pairs are drawn schematically (noted in `notes.md`), and that the labels under the four comparison molecules sit a little to the right of each molecule.",
+      "at": 1796833030928
+    }
+  ]
+}

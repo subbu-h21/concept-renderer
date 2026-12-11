@@ -1,0 +1,31 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "steps": [
+    {
+      "file": "step-01.wav",
+      "seconds": 9.47,
+      "text": "Say hello to the amoeba. It lives in ponds. You have lots and lots of cells. But the amoeba has only one! Its whole body is just one cell."
+    },
+    {
+      "file": "step-02.wav",
+      "seconds": 9.66,
+      "text": "It has three main parts. The membrane is its skin. The cytoplasm is the jelly inside. And the nucleus is the boss. It controls everything."
+    },
+    {
+      "file": "step-03.wav",
+      "seconds": 9.93,
+      "text": "The amoeba has no legs. So how does it move? It pushes out a part of its body, called a false foot. Then the rest of it flows into that foot. And off it goes!"
+    },
+    {
+      "file": "step-04.wav",
+      "seconds": 11.34,
+      "text": "It has no mouth either! So when it finds food, it stretches out two arms, and wraps itself all the way round. Gulp! Now the food is inside. And it breaks down into tiny bits."
+    },
+    {
+      "file": "step-05.wav",
+      "seconds": 9.09,
+      "text": "And how does it make a baby? It's easy. First, the boss splits into two. Then the whole body splits into two. And now, there are two amoebas!"
+    }
+  ]
+}

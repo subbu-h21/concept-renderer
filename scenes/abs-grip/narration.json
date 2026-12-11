@@ -1,0 +1,10 @@
+{
+  "steps": [
+    "So why did the car slide? It's all about grip. A rolling tyre grips the road. The bit touching the ground is, for that moment, standing still on the road.",
+    "Press the brake, and the wheel turns a little slower than the car is moving. Engineers call this slip. A little slip gives more grip, up to a peak, at about ten to twenty percent slip.",
+    "Brake too hard, and the wheel stops turning completely. That's one hundred percent slip. Now the tyre is rubbing over the road, and the grip drops.",
+    "Worse, a sliding tyre has almost no sideways grip. And sideways grip is what steers the car. That's why the driver could not steer around the pedestrian.",
+    "So the best braking happens here, near the peak. Anti-lock brakes keep every wheel in this zone, by easing off the brake whenever a wheel starts to lock, many times a second.",
+    "Now try it yourself. Drag the slip slider, and change the road surface, to see how much grip is left."
+  ]
+}

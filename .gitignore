@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.claude/settings.local.json
+# generated per-scene verification snapshots
+scenes/*/snaps/
+# teacher lesson data (PDF pages, generated plans) stays local
+lessons/
+.cr/
+
+# Blender fluid bakes: caches and raw frames are large and regenerable (tools/blender/bake_heart.py)
+assets/*/bake/
+assets/*/render/

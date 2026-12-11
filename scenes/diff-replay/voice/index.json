@@ -1,0 +1,26 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "steps": [
+    {
+      "file": "step-01.wav",
+      "seconds": 8.74,
+      "text": "Back to our corner, but now with a differential in the axle. Above the axle there's a larger copy, so you can see what the gears inside are doing."
+    },
+    {
+      "file": "step-02.wav",
+      "seconds": 11.63,
+      "text": "As the car turns in, the inside wheel slows down, the planets start to roll, and the outside wheel speeds up. Both wheels are still being driven, and nothing skids. No squeal at all."
+    },
+    {
+      "file": "step-03.wav",
+      "seconds": 16.95,
+      "text": "But a differential has one weakness. Say the left wheel is on ice, and the right wheel is on dry road. A differential always pushes both wheels equally hard. The ice can't push back, so neither wheel gets a proper push. The left wheel just spins, and the car goes nowhere."
+    },
+    {
+      "file": "step-04.wav",
+      "seconds": 15.09,
+      "text": "The answer is to lock the two sides together. Now both wheels must turn as one, so the wheel on the dry road can push. Tractors and off road cars have a lock like this. Many cars use a limited slip differential, which does it automatically."
+    }
+  ]
+}

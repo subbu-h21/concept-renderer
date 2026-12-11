@@ -1,0 +1,45 @@
+{
+  "title": "Braking force, stopping distance and braking efficiency (numericals 1–3)",
+  "format": "sim",
+  "lessonId": "fallsem2026-27-vl-bmee213e-00100-6c90",
+  "status": "ready",
+  "topic": "Braking force, stopping distance and braking efficiency (numericals 1–3)",
+  "entry": {
+    "id": "braking-force-stopping-distance",
+    "topic": "Braking force, stopping distance and braking efficiency (numericals 1–3)",
+    "format": "sim",
+    "why": "This is the core formula set: F = mV²/2s, s = U²/2gη ≈ 0.004U²/η, and η = 0.4U²/s %. Sliders for mass, speed (km/h), stopping distance or efficiency, and driver reaction time should drive a car decelerating to rest. Show the KE bar draining, live readouts of F, s and η, and total distance split into reaction, system lag and braking parts. Include presets for numericals 1–3 (800 kg at 36 km/h stopping in 20 m; 60 km/h; 60 km/h stopping in 20 m giving η = 72%), and show that doubling speed gives four times the distance.",
+    "pages": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      13
+    ],
+    "steps": [
+      "Kinetic energy to work done: Fs = ½mV²",
+      "Average braking force vs distance",
+      "Stopping distance s = U²/2g at 100%",
+      "Efficiency η = 0.4U²/s",
+      "Reaction + lag + braking distance",
+      "Numericals 1–3 presets"
+    ],
+    "selected": true,
+    "notes": ""
+  },
+  "id": "fallsem2026-27-vl-bmee213e-00100-6c90-braking-force-stopping-distance",
+  "updatedAt": "2026-12-09T13:45:37.620Z",
+  "sessionId": "6efbe70e-55c0-4f78-b2e5-5d0117e3d668",
+  "summary": "The scene has a car stopping on a loop, with the kinetic-energy bar draining while the work-done bar fills, a split bar for reaction, system-lag and braking distance, live F/s/η readouts and plots, a half-speed car beside it that stops in a quarter of the distance, and preset steps that work Numericals 1, 2 and 3 (2000 N, 14.4 m, 72 %). It runs with no errors and the step snapshots look clean, but I only snapshotted the slider extremes on the preset step, so drag U and η to their limits on steps 1–5 before class; also note the sliders do nothing in the two numerical steps, and I used the slides' rounded 0.004 / 0.4 constants (exact values: 14.2 m and about 71 %). I recorded two slide typos in `notes.md`: \"0 = U + 2gs\" on slide 12 should be 0 = U² − 2gs, and \"80.6\" in the slide 16 table should be 20.6.",
+  "history": [
+    {
+      "role": "ai",
+      "text": "The scene has a car stopping on a loop, with the kinetic-energy bar draining while the work-done bar fills, a split bar for reaction, system-lag and braking distance, live F/s/η readouts and plots, a half-speed car beside it that stops in a quarter of the distance, and preset steps that work Numericals 1, 2 and 3 (2000 N, 14.4 m, 72 %). It runs with no errors and the step snapshots look clean, but I only snapshotted the slider extremes on the preset step, so drag U and η to their limits on steps 1–5 before class; also note the sliders do nothing in the two numerical steps, and I used the slides' rounded 0.004 / 0.4 constants (exact values: 14.2 m and about 71 %). I recorded two slide typos in `notes.md`: \"0 = U + 2gs\" on slide 12 should be 0 = U² − 2gs, and \"80.6\" in the slide 16 table should be 20.6.",
+      "at": 1796823937619
+    }
+  ],
+  "subject": "Automotive engineering",
+  "level": "Undergraduate",
+  "origin": "Generated from uploaded PDF"
+}

@@ -1,0 +1,51 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "steps": [
+    {
+      "file": "step-01.wav",
+      "seconds": 7.53,
+      "text": "This is one of the cells in your body. It's been cut in half, so you can see what's inside. Let's meet the parts, one by one."
+    },
+    {
+      "file": "step-02.wav",
+      "seconds": 8.97,
+      "text": "First, the cell membrane. It's the skin of the cell. It's like a door. It lets good things, like food, come in. And it pushes the waste out."
+    },
+    {
+      "file": "step-03.wav",
+      "seconds": 6.56,
+      "text": "Inside, the cell is full of soft jelly. It's called the cytoplasm. All the other parts sit in this jelly."
+    },
+    {
+      "file": "step-04.wav",
+      "seconds": 7.12,
+      "text": "This is the nucleus. The nucleus is the boss. It sends out orders, and tells every part of the cell what to do."
+    },
+    {
+      "file": "step-05.wav",
+      "seconds": 7.87,
+      "text": "And these are the mitochondria. They are the power house. They turn the food you eat into energy, so you can run, and jump, and think."
+    },
+    {
+      "file": "step-06.wav",
+      "seconds": 2.51,
+      "text": "Quiz time! Can you name these four parts?"
+    },
+    {
+      "file": "step-07.wav",
+      "seconds": 8.27,
+      "text": "Number one, cell membrane. Number two, cytoplasm. Number three, nucleus. And number four, mitochondria. Did you get them all?"
+    },
+    {
+      "file": "step-08.wav",
+      "seconds": 10.6,
+      "text": "Now look at an animal cell and a plant cell, side by side. What's the same? Both have a membrane, both have jelly, both have a nucleus, and both have mitochondria."
+    },
+    {
+      "file": "step-09.wav",
+      "seconds": 9.76,
+      "text": "And what's different? Only the plant cell has these three. A strong cell wall. Green chloroplasts, to make food. And one big vacuole, to store water."
+    }
+  ]
+}

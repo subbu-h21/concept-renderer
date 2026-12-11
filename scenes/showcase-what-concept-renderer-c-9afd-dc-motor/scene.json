@@ -1,0 +1,36 @@
+{
+  "title": "DC motor and Fleming’s left-hand rule",
+  "format": "3d",
+  "lessonId": "showcase-what-concept-renderer-c-9afd",
+  "status": "ready",
+  "topic": "DC motor and Fleming’s left-hand rule",
+  "entry": {
+    "id": "dc-motor",
+    "subject": "Physics",
+    "level": "Class 12 (moving charges and magnetism)",
+    "topic": "DC motor and Fleming’s left-hand rule",
+    "format": "3d",
+    "why": "Two magnet poles (N red, S blue), a rectangular armature coil on an axle, a split-ring commutator and brushes, battery leads. Show magnetic field lines as flowing particles N→S, current direction along the coil as particles, and the force arrows F = BIL on the two long sides (opposite directions → torque). Show the commutator reversing current every half turn so rotation continues. A Fleming left-hand-rule hand symbol made from three coloured arrows (field, current, force) near one side.",
+    "steps": [
+      "Parts of a DC motor",
+      "Field from N to S, current through the coil",
+      "Force on each side: F = BIL (left-hand rule)",
+      "Opposite forces make a torque",
+      "The commutator reverses the current every half turn"
+    ],
+    "pages": [],
+    "selected": true,
+    "notes": ""
+  },
+  "id": "showcase-what-concept-renderer-c-9afd-dc-motor",
+  "updatedAt": "2026-12-11T19:30:00.000Z",
+  "sessionId": "8e5cd5ad-ace8-4c25-a952-6625760b8ce4",
+  "summary": "I wrote the DC motor scene (magnet poles, rotating coil with split-ring commutator, brushes and battery, flowing field and current particles, F = BIL arrows, a left-hand-rule symbol and a reversing commutator), but `notes.md` was not written and the latest fixes never reached the file, because permission to write was withdrawn partway through. Please check that steps 1, 3 and 4 still have these problems: the \"Axle\" label points at the top of the S pole, the hand symbol's current arrow faces the camera end-on, the down-force arrow on AB is partly hidden behind the commutator in step 4, and step 5 is zoomed in so far that the battery is cut off.\n\nThe version on disk renders with no runtime errors. In every snapshot I checked, the physics is right: B points from N to S, current goes A→B away from the viewer on the right, AB is pushed down and CD up, the coil turns clockwise seen from the commutator end, and the current flips every half turn. The first change I made after the snapshots (the coil's current particles) is in the file but has not been re-rendered. Also still pending: the particles look crowded, two values in the top-right maths panel show raw `$…$` text, and the down-force arrow is small. The full corrected file and the notes were ready but couldn't be saved.",
+  "history": [
+    {
+      "role": "ai",
+      "text": "I wrote the DC motor scene (magnet poles, rotating coil with split-ring commutator, brushes and battery, flowing field and current particles, F = BIL arrows, a left-hand-rule symbol and a reversing commutator), but `notes.md` was not written and the latest fixes never reached the file, because permission to write was withdrawn partway through. Please check that steps 1, 3 and 4 still have these problems: the \"Axle\" label points at the top of the S pole, the hand symbol's current arrow faces the camera end-on, the down-force arrow on AB is partly hidden behind the commutator in step 4, and step 5 is zoomed in so far that the battery is cut off.\n\nThe version on disk renders with no runtime errors. In every snapshot I checked, the physics is right: B points from N to S, current goes A→B away from the viewer on the right, AB is pushed down and CD up, the coil turns clockwise seen from the commutator end, and the current flips every half turn. The first change I made after the snapshots (the coil's current particles) is in the file but has not been re-rendered. Also still pending: the particles look crowded, two values in the top-right maths panel show raw `$…$` text, and the down-force arrow is small. The full corrected file and the notes were ready but couldn't be saved.",
+      "at": 1796833492772
+    }
+  ]
+}

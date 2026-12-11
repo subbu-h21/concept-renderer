@@ -1,0 +1,36 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "steps": [
+    {
+      "file": "step-01.wav",
+      "seconds": 12.15,
+      "text": "The idea behind it is surprisingly simple. Take two toothed bars, side by side. Blue for the left wheel, orange for the right. Between them, put one gear, which is free to spin on a pin."
+    },
+    {
+      "file": "step-02.wav",
+      "seconds": 9.46,
+      "text": "Push the pin forward, and the gear pulls both bars along, by the same amount. Notice that the gear isn't spinning at all. This is the car driving straight."
+    },
+    {
+      "file": "step-03.wav",
+      "seconds": 9.83,
+      "text": "Now hold the blue bar still, and push again. The gear has to roll along the blue bar. And as it rolls, it throws the orange bar forward, twice as far."
+    },
+    {
+      "file": "step-04.wav",
+      "seconds": 9.72,
+      "text": "And if the blue bar is only slowed down a little, the orange bar speeds up, by exactly the same amount. Whatever one side loses, the other side gains."
+    },
+    {
+      "file": "step-05.wav",
+      "seconds": 7.33,
+      "text": "There's just one problem. Wheels keep turning, and these bars would run out. So let's bend each bar round, into a ring."
+    },
+    {
+      "file": "step-06.wav",
+      "seconds": 11.1,
+      "text": "Now connect each ring to a wheel, and let the engine carry the pin round and round. Both wheels are driven, but each one can turn at its own speed. And that is a differential."
+    }
+  ]
+}

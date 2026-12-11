@@ -1,0 +1,12 @@
+{
+  "id": "weight-transfer",
+  "title": "Weight transfer during braking on a slope",
+  "format": "sim",
+  "status": "ready",
+  "reference": true,
+  "topic": "Forces on a vehicle braking downhill (BMEE213E Module 5, slides 21–24)",
+  "updatedAt": "2026-12-09T00:00:03.000Z",
+  "subject": "Vehicle dynamics",
+  "level": "Undergraduate",
+  "origin": "Hand-built reference"
+}

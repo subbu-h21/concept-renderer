@@ -1,0 +1,12 @@
+{
+  "id": "abs-emergency",
+  "title": "Emergency stop without ABS",
+  "format": "3d",
+  "status": "ready",
+  "reference": true,
+  "subject": "Automotive engineering",
+  "level": "School to engineering (toggle)",
+  "origin": "Hand-built reference · Kenney + Quaternius CC0 models · Burckhardt tyre model",
+  "topic": "Panic braking on a wet road: locked wheels slide, lose grip and cannot steer",
+  "updatedAt": "2026-12-10T08:00:00.000Z"
+}

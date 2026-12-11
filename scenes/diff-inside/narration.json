@@ -1,0 +1,13 @@
+{
+  "steps": [
+    "Here is the back axle of a car, seen from behind. The shaft from the engine comes in at the front. And this round bulge in the middle is the differential. Let's open it up.",
+    "Undo the bolts, pull off the cover, and there it is. A large gear, with a steel cage bolted to its side.",
+    "Let's take the whole housing away. The small gear, on the end of the engine's shaft, is the pinion. It drives the big ring gear. And the ring gear turns the cage.",
+    "Now let's pull everything apart. Inside the cage there's a steel pin, with two planet gears, that spin freely on it. And on each side, a side gear. The blue one drives the left wheel. The orange one drives the right.",
+    "Put it back together, and follow the power. The pinion turns the ring gear. That swings the drive round a corner, out towards the wheels. And because the ring gear is so much bigger, it turns nearly four times slower, but pushes nearly four times harder.",
+    "First, driving straight. The ring gear carries the cage round. The cage carries the pin, and the planets push both side gears equally. Look at the planets. They are not spinning on their pin. Everything turns together, like one solid block.",
+    "Now, a left turn. The left wheel slows down, so the planets start to roll around the slower blue gear. And as they roll, they push the orange gear faster. Exactly what the left wheel loses, the right wheel gains.",
+    "Take it to the extreme, and stop the left wheel completely. The planets roll all the way around the blue gear, and the right wheel now turns twice as fast as the cage.",
+    "Now it's your turn. Drag the slider to steer left and right, and watch the planets."
+  ]
+}
