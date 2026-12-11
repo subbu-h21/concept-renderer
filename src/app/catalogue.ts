@@ -4,6 +4,7 @@ import { api, useStore, type Lesson, type SceneMeta } from './api';
 // The library: every scene, filed under a subject and a topic, in the order it should be learnt.
 // To add a hand-built scene, add a line to its topic here. Scenes that are not listed (made from a teacher's own
 // PDF or description) are filed automatically under "Your lessons", one topic per lesson.
+// Each subject's picture on the home page is assets/covers/<subject id>.jpg.
 
 interface StopDef {
   scene: string;
@@ -20,9 +21,6 @@ interface TopicDef {
 interface SubjectDef {
   id: string;
   name: string;
-  color: string;
-  /** scene whose picture stands for the subject on the home page */
-  cover: string;
   topics: TopicDef[];
 }
 
@@ -46,8 +44,6 @@ const CATALOGUE: SubjectDef[] = [
   {
     id: 'biology',
     name: 'Biology',
-    color: '#5ee39b',
-    cover: 'heart-3d',
     topics: [
       {
         id: 'cells',
@@ -93,8 +89,6 @@ const CATALOGUE: SubjectDef[] = [
   {
     id: 'physics',
     name: 'Physics',
-    color: '#4fc3ff',
-    cover: `${SHOW}dc-motor`,
     topics: [
       {
         id: 'motion',
@@ -115,8 +109,6 @@ const CATALOGUE: SubjectDef[] = [
   {
     id: 'chemistry',
     name: 'Chemistry',
-    color: '#b392ff',
-    cover: `${SHOW}vsepr-shapes`,
     topics: [
       {
         id: 'chemical-bonding',
@@ -130,8 +122,6 @@ const CATALOGUE: SubjectDef[] = [
   {
     id: 'mathematics',
     name: 'Mathematics',
-    color: '#ffb547',
-    cover: `${SHOW}unit-circle-waves`,
     topics: [
       {
         id: 'trigonometry',
@@ -145,8 +135,6 @@ const CATALOGUE: SubjectDef[] = [
   {
     id: 'automotive',
     name: 'Automotive engineering',
-    color: '#ff8a70',
-    cover: 'abs-inside',
     topics: [
       {
         id: 'engine',
@@ -206,8 +194,6 @@ const CATALOGUE: SubjectDef[] = [
   {
     id: 'mechanical',
     name: 'Mechanical engineering',
-    color: '#a9bfd6',
-    cover: `${SHOW}beam-sfd-bmd`,
     topics: [
       {
         id: 'beams',
@@ -222,7 +208,7 @@ const CATALOGUE: SubjectDef[] = [
 
 const CATALOGUED = new Set(CATALOGUE.flatMap((s) => s.topics.flatMap((t) => t.stops.map((x) => x.scene))));
 
-export const thumbOf = (m: SceneMeta) => (m.hasThumb ? `/data/scenes/${m.id}/thumb.png?v=${encodeURIComponent(m.updatedAt ?? '')}` : null);
+const thumbOf = (m: SceneMeta) => (m.hasThumb ? `/data/scenes/${m.id}/thumb.png?v=${encodeURIComponent(m.updatedAt ?? '')}` : null);
 
 function buildLibrary(scenes: Record<string, SceneMeta>, lessons: Record<string, Lesson>): Subject[] {
   const toStops = (defs: StopDef[]): Stop[] =>
@@ -250,7 +236,7 @@ function buildLibrary(scenes: Record<string, SceneMeta>, lessons: Record<string,
       stops: toStops(sorted.map((m) => ({ scene: m.id, title: m.title, about: '' }))),
     };
   });
-  if (mine.length) out.push({ id: 'yours', name: 'Your lessons', color: '#c9d2db', cover: mine[0].stops[0].scene, topics: mine });
+  if (mine.length) out.push({ id: 'yours', name: 'Your lessons', topics: mine });
   return out.filter((s) => s.topics.length);
 }
 

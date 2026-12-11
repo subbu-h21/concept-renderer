@@ -133,45 +133,73 @@
 .home .hero {
   margin: 0 0 72px;
 }
+.home-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+}
+.site .home-bar a {
+  flex: none;
+  color: var(--dim);
+  font-weight: 600;
+}
+.site .home-bar a:hover {
+  color: var(--ink);
+}
 .home-h2 {
-  margin: 0 0 18px;
+  margin: 0 0 22px;
   font-size: 26px;
   letter-spacing: -0.02em;
 }
 .home-subjects {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin-bottom: 72px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 28px;
+  margin-bottom: 88px;
 }
 .subject-link {
-  display: grid;
-  grid-template-columns: 40% 1fr;
-  align-items: center;
-  gap: 18px;
-  padding-right: 14px;
+  display: block;
+  border-radius: 12px;
+}
+.subject-img {
+  display: block;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 14px;
   border-radius: 12px;
   overflow: hidden;
   background: var(--panel);
-  border-left: 5px solid var(--line-c);
 }
-.subject-link:hover {
-  background: var(--panel2);
-}
-.subject-link img {
+.subject-img img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   object-fit: cover;
   display: block;
 }
-.subject-link b {
-  display: block;
-  font-size: 17px;
-  line-height: 1.25;
+.subject-link:hover .subject-img {
+  box-shadow: 0 0 0 2px var(--faint);
 }
-.subject-link span {
+.subject-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+}
+.subject-line b {
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+.subject-line span {
+  flex: none;
   color: var(--dim);
   font-size: 14px;
+}
+.subject-topics {
+  display: block;
+  margin-top: 3px;
+  color: var(--dim);
+  font-size: 14.5px;
+  line-height: 1.45;
 }
 
 /* ---------------------------------------------------------------- library */
@@ -212,7 +240,7 @@
   gap: 56px;
 }
 
-/* contents list: the routes, like the key of a transit map */
+/* contents list */
 .lib-toc {
   position: sticky;
   top: 96px;
@@ -220,13 +248,8 @@
   max-height: calc(100vh - 120px);
   overflow-y: auto;
   display: grid;
-  gap: 20px;
+  gap: 24px;
   scrollbar-width: thin;
-}
-.toc-subject {
-  border-left: 4px solid var(--line-c);
-  border-radius: 2px;
-  padding-left: 14px;
 }
 .toc-subject h2 {
   margin: 0 0 4px;
@@ -244,7 +267,7 @@
 }
 .site .toc-subject a[aria-current] {
   font-weight: 600;
-  color: var(--line-c);
+  color: var(--ink);
 }
 
 .lib-main {
@@ -267,7 +290,6 @@
   margin: 0 0 30px;
   font-size: 32px;
   letter-spacing: -0.02em;
-  color: var(--line-c);
 }
 /* topics stack; ones with a single scene sit side by side */
 .topics {
@@ -314,32 +336,17 @@
   font-size: 14.5px;
 }
 
-/* a route: one thick line, with a numbered stop above each scene */
+/* a topic's scenes, numbered in teaching order */
 .route {
-  --gap: 22px;
-  --dot: 32px;
   list-style: none;
-  margin: -4px;
-  padding: 4px;
-  overflow: hidden; /* the line runs off the end of a row, and picks up again on the next */
+  margin: 0;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(236px, 100%), 1fr));
-  gap: 34px var(--gap);
+  gap: 34px 22px;
 }
 .stop {
   position: relative;
-}
-.stop::before {
-  content: '';
-  position: absolute;
-  top: calc(var(--dot) / 2 - 3px);
-  left: calc(var(--dot) / 2);
-  width: calc(100% + var(--gap));
-  height: 6px;
-  background: var(--line-c);
-}
-.stop:last-child::before {
-  display: none;
 }
 .stop-open {
   display: grid;
@@ -352,23 +359,26 @@
   border-radius: 12px;
 }
 .stop-n {
-  position: relative;
-  width: var(--dot);
-  height: var(--dot);
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
   display: grid;
   place-items: center;
-  margin-bottom: 14px;
   border-radius: 50%;
-  background: var(--bg);
-  border: 5px solid var(--line-c);
+  background: rgba(11, 14, 18, 0.88);
+  color: #fff;
   font-size: 14px;
   font-weight: 700;
   line-height: 1;
 }
 .stop-open:hover .stop-n {
-  background: var(--line-c);
-  color: var(--bg);
+  background: var(--accent);
+  color: #1a1206;
 }
+
 .stop-img {
   aspect-ratio: 16 / 9;
   border-radius: 10px;
@@ -383,7 +393,7 @@
   display: block;
 }
 .stop-open:hover .stop-img {
-  box-shadow: 0 0 0 2px var(--line-c);
+  box-shadow: 0 0 0 2px var(--faint);
 }
 .stop-open b {
   font-size: 16.5px;
@@ -405,7 +415,7 @@
 }
 .stop-edit {
   position: absolute;
-  top: calc(var(--dot) + 22px);
+  top: 8px;
   right: 8px;
   width: 32px;
   height: 32px;

@@ -1,14 +1,13 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { api, useStore, type Lesson } from './api';
 import { navigate } from './App';
-import { thumbOf, useLibrary } from './catalogue';
+import { useLibrary } from './catalogue';
 import { ingestPdf } from './pdf';
 import { Icon } from './icons';
 
 export function Home() {
   const [lessons, setLessons] = useState<Lesson[] | null>(null);
   const live = useStore((s) => s.lessons);
-  const scenes = useStore((s) => s.scenes);
   const { subjects } = useLibrary();
 
   useEffect(() => {
@@ -31,22 +30,27 @@ export function Home() {
       </section>
 
       <section>
-        <h2 className="home-h2">Ready to teach now</h2>
+        <div className="home-bar">
+          <h2 className="home-h2">Ready to teach now</h2>
+          <a href="#/library">Open the library</a>
+        </div>
         <div className="home-subjects">
           {subjects
             .filter((s) => s.id !== 'yours')
             .map((s) => {
               const n = s.topics.reduce((sum, t) => sum + t.stops.length, 0);
-              const cover = scenes[s.cover] && thumbOf(scenes[s.cover]);
               return (
-                <a key={s.id} className="subject-link" href={`#/library/${s.topics[0].id}`} style={{ '--line-c': s.color } as CSSProperties}>
-                  {cover ? <img src={cover} alt="" loading="lazy" /> : <span />}
-                  <div>
+                <a key={s.id} className="subject-link" href={`#/library/${s.topics[0].id}`}>
+                  <span className="subject-img">
+                    <img src={`/data/assets/covers/${s.id}.jpg`} alt="" loading="lazy" />
+                  </span>
+                  <span className="subject-line">
                     <b>{s.name}</b>
                     <span>
                       {n} scene{n === 1 ? '' : 's'}
                     </span>
-                  </div>
+                  </span>
+                  <span className="subject-topics">{s.topics.map((t) => t.title.replace(': the basics', '')).join(', ')}</span>
                 </a>
               );
             })}

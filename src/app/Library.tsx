@@ -1,12 +1,11 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { FORMAT_LABEL, useStore } from './api';
 import { navigate } from './App';
 import { FormatIcon, Icon } from './icons';
 import { useLibrary, type Stop, type Subject, type Topic } from './catalogue';
 
-// Subjects → topics → scenes. Each topic is a route: numbered stops, in the order they should be taught.
+// Subjects → topics → scenes. The scenes in a topic are numbered in the order they should be taught.
 
-const colour = (c: string) => ({ '--line-c': c }) as CSSProperties;
 const count = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
 const domId = (topicId: string) => `topic-${topicId}`;
 
@@ -60,7 +59,7 @@ export function Library({ topicId }: { topicId?: string }) {
       <div className="lib-head">
         <div>
           <h1>Library</h1>
-          <p>{ready ? `${count(total, 'scene')} in ${count(topics.length, 'topic')}. Start at stop 1 and follow the line.` : 'Loading scenes'}</p>
+          <p>{ready ? `${count(total, 'scene')} in ${count(topics.length, 'topic')}. Each topic is numbered in the order to teach it.` : 'Loading scenes'}</p>
         </div>
         <input className="lib-search" type="search" placeholder="Search scenes" aria-label="Search scenes" value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
@@ -68,7 +67,7 @@ export function Library({ topicId }: { topicId?: string }) {
       <div className="lib-body">
         <nav className="lib-toc" aria-label="Topics">
           {shown.map((s) => (
-            <div key={s.id} className="toc-subject" style={colour(s.color)}>
+            <div key={s.id} className="toc-subject">
               <h2>{s.name}</h2>
               {s.topics.map((t) => (
                 <a key={t.id} href={`#/library/${t.id}`} aria-current={active === domId(t.id) ? 'true' : undefined} onClick={() => scrollToTopic(t.id, true)}>
@@ -81,7 +80,7 @@ export function Library({ topicId }: { topicId?: string }) {
 
         <div className="lib-main">
           {shown.map((s) => (
-            <section key={s.id} className={`subject ${s.topics.length === 1 && s.topics[0].stops.length === 1 ? 'short' : ''}`} style={colour(s.color)} aria-label={s.name}>
+            <section key={s.id} className={`subject ${s.topics.length === 1 && s.topics[0].stops.length === 1 ? 'short' : ''}`} aria-label={s.name}>
               <h2 className="subject-name">{s.name}</h2>
               <div className="topics">
                 {s.topics.map((t) => (
@@ -117,7 +116,7 @@ function TopicRoute({ topic }: { topic: Topic }) {
           {topic.level && <span className="topic-level">{topic.level}</span>}
           {topic.stops.length > 1 && (
             <button className="btn" onClick={() => navigate(`learn/${topic.id}/${first.n - 1}`)}>
-              <Icon.present /> {first.n === 1 ? 'Teach this topic' : `Teach from stop ${first.n}`}
+              <Icon.present /> {first.n === 1 ? 'Teach this topic' : `Teach from scene ${first.n}`}
             </button>
           )}
         </div>

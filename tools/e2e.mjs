@@ -63,13 +63,13 @@ try {
   // present a topic: opens at the chosen stop, runs on to the next, and returns to that topic
   await page.locator('#topic-differential .stop-open').nth(1).click();
   await page.waitForSelector('.controls', { timeout: 60000 });
-  check(/2 \/ 4/.test(await page.locator('.present-title').innerText()), 'a stop opens in the presenter at its place in the topic');
+  check(/2 \/ 4/.test(await page.locator('.present-title').innerText()), 'a scene opens in the presenter at its place in the topic');
   for (let k = 0; k < 14; k++) {
     await page.keyboard.press('ArrowRight');
     await page.waitForTimeout(120);
   }
   await page.waitForTimeout(800);
-  check(/3 \/ 4/.test(await page.locator('.present-title').innerText()), 'the topic runs on to the next stop');
+  check(/3 \/ 4/.test(await page.locator('.present-title').innerText()), 'the topic runs on to the next scene');
   await page.mouse.move(300, 300);
   await page.click('.present-top >> text=Exit');
   await page.waitForSelector('#topic-differential');
