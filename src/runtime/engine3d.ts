@@ -396,6 +396,9 @@ export class Engine3D {
     this.controls.update(this.opts.snap ? 1 : dt);
     const w = this.container.clientWidth;
     const h = this.container.clientHeight;
+    // the renderer refreshes these only when it draws, which is after the labels: without this, labels are placed
+    // with last frame's camera and trail the model by a frame while it is dragged
+    this.camera.updateMatrixWorld();
     this.labels.update(this.camera, w, h, (steps) => f.visible(steps));
     if (this.pipeline) this.pipeline.render();
     else this.renderer.render(this.scene, this.camera);

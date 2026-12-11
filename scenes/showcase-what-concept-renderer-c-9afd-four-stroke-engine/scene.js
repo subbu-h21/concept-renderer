@@ -469,6 +469,7 @@ export default {
       ctx.label(crankSprocket, 'Crank sprocket, 18 teeth', { steps: [5], at: [0.2, -0.05, 0], offset: [-150, 70] }),
       ctx.label(vIn.sprocket, 'Cam sprocket, 36 teeth', { steps: [5], at: [0.2, 0.25, 0], offset: [-160, -50] }),
     ];
+    s.crankLabel = s.labels.find((l) => l.text.startsWith('Crank sprocket'));
     s.mixLabel = ctx.label([-0.15, 1.72, 0.3], 'Air and petrol vapour', { steps: [1], offset: [-190, 40], color: theme.flow });
     s.sparkLabel = ctx.label([0, 2.2, 0.08], 'Spark plug fires at TDC', { steps: [3], offset: [-250, -120], color: theme.accent });
     s.openLabel = ctx.label(vEx.moving, 'Exhaust valve opens', { steps: [3], at: [0, 0.35, 0.03], offset: [190, 20], color: theme.accent });
@@ -646,7 +647,13 @@ export default {
     if (f.step === 1) ctx.highlight([s.vIn.moving]);
     if (f.step === 3) ctx.highlight(c < 420 ? [s.plug] : c > EVO ? [s.vEx.moving] : []);
     if (f.step === 4) ctx.highlight([s.vEx.moving]);
-    if (f.step === 5) ctx.highlight([s.crankSprocket, s.vIn.sprocket, s.vEx.sprocket]);
+    // the glow shows through walls, so light the sprockets only while the engine isn't between them and the viewer:
+    // where does the line from the camera to the crank sprocket cross the crankcase's back wall (z = −0.66)?
+    const cam = ctx.camera.position;
+    const t = (-0.66 - Z_DRIVE) / (cam.z - Z_DRIVE);
+    const hidden = cam.z > -0.66 && Math.abs(cam.x * t) < 0.95 && cam.y * t > -0.98 && cam.y * t < 0.82;
+    s.crankLabel.opacity = hidden ? 0 : 1;
+    if (f.step === 5 && !hidden) ctx.highlight([s.crankSprocket, s.vIn.sprocket, s.vEx.sprocket]);
 
     // ---- HUD
     if (f.step >= 1) {

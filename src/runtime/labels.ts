@@ -81,6 +81,7 @@ export class LabelLayer {
 
       if (l.target instanceof Object3D) {
         _v.set(...(l.options.at ?? [0, 0, 0]));
+        l.target.updateWorldMatrix(true, false); // where the part is this frame, not last frame
         l.target.localToWorld(_v);
         // hide labels of invisible objects
         let o: Object3D | null = l.target;
