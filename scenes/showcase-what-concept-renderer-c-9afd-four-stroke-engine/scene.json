@@ -24,7 +24,7 @@
     "notes": ""
   },
   "id": "showcase-what-concept-renderer-c-9afd-four-stroke-engine",
-  "updatedAt": "2026-12-09T16:22:25.589Z",
+  "updatedAt": "2026-12-11T21:00:00.000Z",
   "sessionId": "2606218e-100f-4391-911f-eb90cadaa62b",
   "summary": "The scene shows a single-cylinder DOHC petrol engine cut in half, with every part moved by one crank angle using exact slider-crank kinematics: piston, connecting rod, counterweighted crank, belt-driven cams at half speed, valves with real timing and overlap, and gas that goes blue, bright, orange, then grey as it moves through the four strokes, ending with a rear view of the 18- and 36-tooth sprockets. Please check that you're comfortable with the simplifications listed in `notes.md` before class: the spark fires at TDC (real engines fire 10–30° earlier), valve lift is exaggerated by about 40%, the pressures come from a simple model, and the gas-force arrows become very short late in the power stroke because they are drawn to scale.",
   "history": [

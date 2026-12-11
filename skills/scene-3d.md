@@ -61,6 +61,8 @@ When the audience is school pupils, be **simple, not detailed**: 4–6 parts, on
 - `kit.arrow({ color, thickness })` → arrow; in `update`: `arrow.set(from, dir, length)` (tail at from) or `arrow.pointAt(to, dir, length)` (tip touches `to` — forces acting ON a surface). `arrow.opacity = f.visible([...])`. Scale lengths from the real force values so arrows can be compared; say what is scaled in notes.
 - `kit.flow(curveOrPoints, { count, size, color })` → particles streaming along a path. In `update`: `flow.update(f.time, speed, opacity)`; negative speed reverses. Fluid in lines, air through ducts, current in wires, blood in vessels.
 
+- `kit.smoke(n, { inside })` → **gas**: vapour, smoke, exhaust, flame, steam. Soft puffs that face the camera; in `update`, `gas.put(i, x, y, z, radius, alpha, spin)` and `gas.tint(i, r, g, b)` (above 1 glows) for each, then `gas.done(count)`. Pass `inside: (p) => node` (a 0..1 TSL test of the world position) so it can't poke through its container from any angle. Never draw a gas as `kit.flow` balls or a solid block: it reads as liquid. Reference: `scenes/showcase-what-concept-renderer-c-9afd-four-stroke-engine/scene.js` (which also shows a glass front half, so a cut-open machine still looks whole from the side).
+
 ### Maths helpers
 `kit.deg(d)`, `kit.lerp(a,b,k)`, `kit.clamp(x,a,b)`, `kit.smooth(a,b,x)`, `kit.v(x,y,z)`.
 

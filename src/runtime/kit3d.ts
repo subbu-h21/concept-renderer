@@ -1,16 +1,27 @@
 import * as THREE from 'three/webgpu';
 import {
+  attribute,
+  cameraProjectionMatrix,
+  cameraWorldMatrix,
   color as tslColor,
+  cos,
   dot,
   float,
   fract,
   mix,
+  modelViewMatrix,
+  positionGeometry,
   positionWorld,
+  sin,
   smoothstep,
   step,
+  texture,
   uniform,
   uv,
+  varying,
+  vec2,
   vec3,
+  vec4,
 } from 'three/tsl';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries, mergeVertices, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -402,6 +413,89 @@ function flow(curve: THREE.Curve<THREE.Vector3> | Vec3[], opts: { count?: number
   return inst;
 }
 
+export interface Smoke extends THREE.Mesh {
+  /** Place puff i: centre, radius, opacity 0..1, and how far it has turned (radians). */
+  put(i: number, x: number, y: number, z: number, size: number, alpha: number, spin?: number): void;
+  /** Colour puff i. Values above 1 glow (fire). */
+  tint(i: number, r: number, g: number, b: number): void;
+  /** Call once after placing them all. Puffs from `count` on are not drawn. */
+  done(count: number): void;
+}
+
+let puffTexture: THREE.CanvasTexture | null = null;
+/** One ragged, see-through puff, drawn once and shared. */
+function puffMap() {
+  if (puffTexture) return puffTexture;
+  const n = 128;
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = n;
+  const g = cv.getContext('2d')!;
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 70; i++) {
+    const a = rnd() * Math.PI * 2;
+    const d = Math.sqrt(rnd()) * n * 0.27;
+    const r = n * (0.08 + rnd() * 0.13);
+    const x = n / 2 + Math.cos(a) * d;
+    const y = n / 2 + Math.sin(a) * d;
+    const grad = g.createRadialGradient(x, y, 0, x, y, r);
+    grad.addColorStop(0, 'rgba(255,255,255,0.16)');
+    grad.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, n, n);
+  }
+  puffTexture = new THREE.CanvasTexture(cv);
+  return puffTexture;
+}
+
+/**
+ * Gas: soft puffs that always face the camera. Vapour, smoke, exhaust, flame, steam. Place them every frame with
+ * put() + done(). `inside(p)` may return a 0..1 TSL node from the world position, to keep the gas within its
+ * container whatever way the puffs face (a puff is a flat picture, so its edge would otherwise poke through a wall).
+ */
+function smoke(count: number, opts: { inside?: (p: any) => any } = {}): Smoke {
+  const geo = new THREE.InstancedBufferGeometry();
+  const q = new THREE.PlaneGeometry(0.002, 0.002); // (tiny: passes that ignore vertexNode, such as outlines, must not see a big quad)
+  geo.setIndex(q.index);
+  for (const name of ['position', 'normal', 'uv']) geo.setAttribute(name, q.attributes[name]);
+  const place = new THREE.InstancedBufferAttribute(new Float32Array(count * 4), 4).setUsage(THREE.DynamicDrawUsage);
+  const look = new THREE.InstancedBufferAttribute(new Float32Array(count * 2), 2).setUsage(THREE.DynamicDrawUsage);
+  const colour = new THREE.InstancedBufferAttribute(new Float32Array(count * 3).fill(1), 3).setUsage(THREE.DynamicDrawUsage);
+  geo.setAttribute('aPlace', place);
+  geo.setAttribute('aLook', look);
+  geo.setAttribute('aColour', colour);
+  geo.instanceCount = count;
+  const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false });
+  const at: any = attribute('aPlace', 'vec4');
+  const lk: any = attribute('aLook', 'vec2');
+  const corner: any = (positionGeometry as any).xy.mul(1000);
+  const cs: any = cos(lk.y);
+  const sn: any = sin(lk.y);
+  const turned: any = vec2(corner.x.mul(cs).sub(corner.y.mul(sn)), corner.x.mul(sn).add(corner.y.mul(cs)));
+  const view: any = (modelViewMatrix as any).mul(vec4(at.xyz, 1)).add(vec4(turned.mul(at.w), 0, 0));
+  m.vertexNode = (cameraProjectionMatrix as any).mul(view);
+  m.colorNode = varying(attribute('aColour', 'vec3') as any) as any;
+  let alpha: any = (texture(puffMap(), varying(corner.mul(0.5).add(0.5)) as any) as any).a.mul(varying(lk.x) as any);
+  if (opts.inside) alpha = alpha.mul(opts.inside(varying((cameraWorldMatrix as any).mul(view).xyz)));
+  m.opacityNode = alpha;
+  const mesh = new THREE.Mesh(geo, m) as unknown as Smoke;
+  mesh.frustumCulled = false;
+  mesh.userData.ignoreBounds = true;
+  mesh.put = (i, x, y, z, size, a, spin = 0) => {
+    place.setXYZW(i, x, y, z, size);
+    look.setXY(i, a, spin);
+  };
+  mesh.tint = (i, r, g, b) => {
+    colour.setXYZ(i, r, g, b);
+  };
+  mesh.done = (n) => {
+    geo.instanceCount = Math.min(n, count);
+    mesh.visible = n > 0;
+    place.needsUpdate = look.needsUpdate = colour.needsUpdate = true;
+  };
+  return mesh;
+}
+
 export interface FlowStream extends THREE.Mesh {
   /**
    * distance: how far the liquid has travelled (model units) — integrate it: state.d += speed * f.dt,
@@ -596,6 +690,7 @@ export const kit3d = {
   arrow,
   flow,
   flowStream,
+  smoke,
   line,
   group,
   loadGeometry,
