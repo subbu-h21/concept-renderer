@@ -1,0 +1,9 @@
+{
+  "steps": [
+    "Now let's put that push to work. This is a simple electric motor. A rectangular coil of wire, called the armature, sits on an axle between the north and south poles of a magnet. A split ring commutator and two carbon brushes connect the coil to a battery.",
+    "The magnetic field runs across the gap, from north to south. The battery drives a current round the coil. The current is carried by electrons, and they really move the other way, from the negative terminal round to the positive.",
+    "Each long side of the coil is a wire carrying a current across a magnetic field, so each side gets a push, just like the rod. Fleming's left hand rule says side A B is pushed down, and side C D is pushed up.",
+    "Two equal pushes, in opposite directions, on opposite sides of the axle. Together they turn the coil. The turning effect is strongest when the coil is flat, and zero when it is upright.",
+    "But after half a turn, the same pushes would turn it back again. The commutator fixes this. Every half turn, the two halves of the ring swap brushes, and the current in the coil reverses. So the coil keeps turning the same way."
+  ]
+}

@@ -25,42 +25,44 @@ const E_R = 0.044; // electron: radius on screen
 const E_GAP = 0.4; // distance between electrons
 const E_COL = '#7dffb0';
 const L_M = 0.05; // metres, length of one long side (for the HUD numbers)
+const DUR = [16.4, 14.1, 13.4, 11.8, 13.6]; // step lengths = narration clips
 
 export default {
   title: 'DC motor and Fleming’s left-hand rule',
   kind: '3d',
   params: {
     current: { label: 'Current I', min: 1, max: 5, step: 0.1, value: 3, unit: 'A' },
+    tech: { label: 'Show the numbers', min: 0, max: 1, value: 0, step: 1, toggle: true },
   },
   steps: [
     {
       title: 'Parts of a DC motor',
       caption: 'A rectangular coil (armature) on an axle sits between the N and S poles of a magnet. A split-ring commutator and two carbon brushes connect it to a battery.',
-      duration: 1.6,
+      duration: DUR[0],
       camera: { pos: [3.3, 2.3, 5.4], target: [0.05, -0.05, 0.35] },
     },
     {
       title: 'Field from N to S, current through the coil',
       caption: 'The magnetic field B runs straight across the gap from N to S. Current I (blue arrow) is drawn from + to −. It is carried by electrons (e⁻), which really move the other way: from −, through the left brush, round the coil, out through the right brush, to +.',
-      duration: 2,
+      duration: DUR[1],
       camera: { pos: [1.6, 1.9, 5.2], target: [0, -0.05, 0.2] },
     },
     {
       title: 'Force on each side: F = BIL (left-hand rule)',
       caption: 'Each long side is a current-carrying wire at right angles to B, so it feels F = BIL. Fleming’s left-hand rule: First finger = Field, seCond finger = Current, thuMb = Motion. AB is pushed down, CD is pushed up.',
-      duration: 2,
+      duration: DUR[2],
       camera: { pos: [1.2, 1.7, 5.4], target: [-0.15, 0.15, 0.2] },
     },
     {
       title: 'Opposite forces make a torque',
       caption: 'Two equal, opposite forces along different lines form a couple, so the coil turns (clockwise from the front). The forces stay vertical; the turning effect is largest when the coil is horizontal and zero when it is vertical.',
-      duration: 2.4,
+      duration: DUR[3],
       camera: { pos: [0.6, 1.3, 5.3], target: [0, 0, 0.2] },
     },
     {
       title: 'The commutator reverses the current every half turn',
       caption: 'Each half-ring turns with its side of the coil. When the coil passes vertical, the halves swap brushes, so the electrons in the coil turn back, and the side now on the right again carries current away from you. The force on the right is always down, and the coil keeps turning the same way.',
-      duration: 2.4,
+      duration: DUR[4],
       camera: { pos: [1.5, 1.05, 3.6], target: [0, 0.0, 0.95] },
     },
   ],
@@ -293,10 +295,17 @@ export default {
     const { kit, theme } = ctx;
     const I = f.params.current;
 
-    // ---- coil angle: held horizontal in steps 0–2, turning clockwise from step 3
-    const hold = f.track([1, 1, 1, 0, 0]);
-    const spin = (OMEGA * f.time) % (Math.PI * 2);
-    const phi = -spin * (1 - hold);
+    // ---- coil angle: held horizontal in steps 0–2 (eased back to it), turning clockwise from step 3.
+    // Accumulated with f.dt (cosmetic spin) so it can start gently and keep turning after the step's narration ends.
+    const sec = f.t * DUR[f.step];
+    s.angle = s.angle ?? 0;
+    if (f.step < 3) {
+      const rest = Math.round(s.angle / (Math.PI * 2)) * Math.PI * 2;
+      s.angle += (rest - s.angle) * Math.min(1, 3 * f.dt);
+    } else {
+      s.angle += OMEGA * (f.step === 3 ? kit.smooth(0, 2, sec) : 1) * f.dt;
+    }
+    const phi = -s.angle;
     s.arm.rotation.z = phi;
 
     // ---- current: the right brush feeds whichever half-ring is on the right.
@@ -413,11 +422,17 @@ export default {
     // ---- HUD
     const F = B_T * I * L_M;
     const sinT = Math.abs(c);
-    if (s.hudStep !== f.step) {
+    const tech = f.params.tech >= 0.5;
+    if (s.hudStep !== f.step || s.hudTech !== tech) {
       ctx.hud.clear();
       s.hudStep = f.step;
+      s.hudTech = tech;
     }
-    if (f.step === 2) {
+    if (!tech && f.step === 2) {
+      ctx.hud.note('n', 'More current: a bigger push on each side');
+    } else if (!tech && f.step === 3) {
+      ctx.hud.note('n', 'Strongest turning when the coil is flat, none when it is upright');
+    } else if (f.step === 2) {
       ctx.hud.math('f', 'F = B\\,I\\,L');
       ctx.hud.value('F', 'Force on each side $F$', F * 1000, 'mN', 0);
       ctx.hud.note('vals', `B = ${B_T} T, L = ${L_M * 100} cm, I = ${I.toFixed(1)} A`);

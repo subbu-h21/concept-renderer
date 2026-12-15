@@ -1,0 +1,41 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "steps": [
+    {
+      "file": "step-01.wav",
+      "seconds": 7.93,
+      "text": "Five players: Asha, Bilal, Chen, Divya and Esha. The coach needs a team of three. How many different teams are possible?"
+    },
+    {
+      "file": "step-02.wav",
+      "seconds": 8.41,
+      "text": "If the order mattered, say captain, then vice captain, then keeper, we'd have five times four times three: sixty lists. Here they all are."
+    },
+    {
+      "file": "step-03.wav",
+      "seconds": 9.94,
+      "text": "But a team is just a group of people. Asha, Bilal, Chen is the same team as Chen, Asha, Bilal. Look: one team hides in six different lists."
+    },
+    {
+      "file": "step-04.wav",
+      "seconds": 13.2,
+      "text": "Every team shows up exactly six times, because three people can be put in order in three factorial, six ways. So bundle the lists together, six at a time. Sixty divided by six: ten teams."
+    },
+    {
+      "file": "step-05.wav",
+      "seconds": 8.79,
+      "text": "Here are the ten teams. And notice: choosing three to play is the same as choosing two to sit out. So five choose three equals five choose two."
+    },
+    {
+      "file": "step-06.wav",
+      "seconds": 11.1,
+      "text": "Another question. Six people meet, and everyone shakes hands with everyone else once. How many handshakes? Each handshake is just a pair of people. Six choose two: fifteen."
+    },
+    {
+      "file": "step-07.wav",
+      "seconds": 8.88,
+      "text": "Your turn. Change the group size and the team size. Count the ordered lists, divide by the orders of each team, and you have the number of teams."
+    }
+  ]
+}

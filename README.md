@@ -5,19 +5,39 @@ Teachers drop in a module PDF, or describe a topic. An AI assistant plans the le
 ## Run it
 
 ```bash
+git clone https://github.com/subbu-h21/concept-renderer.git
+cd concept-renderer
 npm install
 npm run dev            # → http://localhost:5317
 ```
 
-Requirements: Node 20+ and the **Claude Code CLI**, installed and logged in (`claude` on PATH). The MVP uses your own Claude subscription through the CLI. Set `CLAUDE_BIN` if the executable can't be found. Optional settings: `CR_PORT` (default 5317), `CR_PARALLEL` (concurrent AI jobs, default 2), `CR_MODEL` (e.g. `opus`).
+On Windows you can also double-click `start.bat`.
+
+**Requirements**
+
+| what | needed for | notes |
+|---|---|---|
+| **Node.js 22 or newer** | everything | the server, Vite and the tools |
+| **Chrome or Edge** (recent) | viewing scenes | 3D uses WebGPU and falls back to WebGL2; on laptops with two GPUs, set the browser to *High performance* in Windows graphics settings |
+| **Claude Code CLI**, logged in (`claude` on PATH) | *generating new* lessons and scenes from a PDF or topic | not needed to browse the library and teach the 51 ready-made scenes. Set `CLAUDE_BIN` if it can't be found |
+| Python + Kokoro (optional) | making *new* narration | the shipped scenes already include their voice clips; see **Narration** below |
+| `npx playwright install chromium` (optional) | the snapshot and test tools in `tools/` | only if Chrome isn't installed |
+
+Optional settings: `CR_PORT` (default 5317), `CR_PARALLEL` (concurrent AI jobs, default 2), `CR_MODEL` (e.g. `opus`).
 
 The app only answers on the computer it runs on (it has no login), so other devices on the network can't open it.
 
-The site has two pages. **Home** is where you start a lesson from a PDF or a topic. **Library** holds every finished scene, by subject and topic, numbered in the order to teach it: pick a scene, or *Teach this topic* to run the whole topic. The order lives in `src/app/catalogue.ts`; scenes from your own lessons file themselves under *Your lessons*. `start.bat` starts the app (it's registered in Server Manager as `concept-renderer`).
+The site has two pages. **Home** is where you start a lesson from a PDF or a topic. **Library** holds every finished scene, by subject and topic, numbered in the order to teach it: pick a scene, or *Teach this topic* to run the whole topic. The order lives in `src/app/catalogue.ts`; scenes from your own lessons file themselves under *Your lessons*.
 
 **Presenter keys:** `→` / `←` (or a clicker) step forward and back and move between items · `space` play/pause · `V` narration on/off · `A` story mode (moves on by itself after each line) · `L` labels · `P` pen · `C` clear pen · `R` reset 3D view · `F` full screen · `Esc` exit.
 
-**Narration** uses Kokoro, a local text-to-speech model that is *not* installed by this project: `tools/voice.mjs` runs an existing install (by default the one in `D:\code_files\control computer`; set `CR_KOKORO_PY` and `CR_KOKORO_MODELS` to use another).
+**Narration** uses [Kokoro](https://github.com/thewh1teagle/kokoro-onnx), a local text-to-speech model, so no voice ever leaves your computer. It is not an npm dependency. The scenes in this repository already include their clips; you only need Kokoro to narrate new or edited scenes:
+
+1. `pip install kokoro-onnx` (Python 3.10+).
+2. Download `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the [kokoro-onnx releases](https://github.com/thewh1teagle/kokoro-onnx/releases) into `models/kokoro/` in this folder.
+3. If Python or the models live somewhere else, create `voice.config.json` here: `{ "python": "path/to/python", "models": "path/to/kokoro-folder" }` (or set `CR_KOKORO_PY` / `CR_KOKORO_MODELS`).
+
+Then `node tools/voice.mjs <sceneId>` writes one clip per step from `scenes/<id>/narration.json`.
 
 ## How it works
 
@@ -62,6 +82,9 @@ Hand-built to set the quality bar. The guides point Claude at them.
 | `cell-sizes`, `cell-amoeba`, `cell-bacterium`, `cell-plant`, `cell-human`, `cell-kinds` | 3D, narrated | cells from an amoeba to you, built to look like real microscope images; includes a real human cell (electron-microscope scan), the real flagellar motor and a real neuron — credits in `assets/cell/CREDITS.md` |
 | `easy-size`, `easy-amoeba`, `easy-bacteria`, `easy-plant`, `easy-animal`, `easy-body` | 3D, narrated | the school version of the cells lesson: simple clay-style models, big labels, quizzes; a switch adds high-school detail |
 | `heart-3d` | 3D | real CT-scanned heart, body circulation, blood filling the ventricles |
+| `em-oersted`, `em-force`, `em-induction`, `em-generator`, `em-transformer` (+ the DC motor) | 3D, narrated | electromagnetism, Class 10–12: compasses and iron filings round a wire, the hanging-rod experiment, Faraday's magnet and coil (drag the magnet yourself), the AC/DC generator with an oscilloscope, the transformer |
+| `count-outfits`, `count-seating`, `count-teams`, `count-paths` | sim, narrated | permutations and combinations by picture: choice trees, filling chairs, bundling ordered lists, grid routes and Pascal's triangle |
+| `prob-dice`, `prob-test`, `prob-montyhall`, `prob-birthday`, `prob-galton` | sim, narrated | probability through questions people get wrong, with live trials and buttons for the class: two dice, a medical test (Bayes), Monty Hall, shared birthdays, the Galton board and the bell curve |
 
 ## Developer tools
 ```bash
@@ -74,7 +97,7 @@ node tools/voice.mjs <sceneId> [voice] [speed]      # narration clips from scene
 node tools/video.mjs <sceneId> [secondsPerStep]      # record real playback to scenes/<id>/snaps/playback.webm
 ```
 
-Model assets live in `assets/` with their licences (Kenney Car Kit and Quaternius Universal Animation Library, both CC0; NIH 3D heart, CC0). `tools/blender/` holds the Blender scripts that prepared them (mesh decimation, animation trimming).
+`tools/blender/` holds the Blender scripts that prepared the 3D assets (mesh decimation, animation trimming), and `tools/cellmesh/` the scripts that built the cell models from scientific data.
 
 ## Swapping to the Claude API later
 Only `server/claude.mjs` talks to Claude. Replace `runClaude()` with an Agent SDK or Messages API implementation that provides the same tools (Read/Write/Edit scoped to the scene folder, plus the snapshot command). Prompts (`server/prompts.mjs`) and skills (`skills/`) stay as they are.
@@ -83,3 +106,26 @@ Only `server/claude.mjs` talks to Claude. Replace `runClaude()` with an Agent SD
 - Organic models (heart, lungs) aren't code-generatable at good quality. They need a base-model library.
 - Fonts load from Google Fonts, so fully offline classrooms need them bundled.
 - Scenes run in an iframe without a separate origin. That's fine on a teacher's own machine, but give scenes their own origin before hosting for others.
+
+## Licence and credits
+
+The code, scenes, narration scripts and voice clips are released under the [MIT licence](LICENSE).
+
+The 3D assets in `assets/` keep their own licences:
+
+| asset | source | licence |
+|---|---|---|
+| car (`assets/abs/car/`) | Kenney, Car Kit | CC0 |
+| person (`assets/abs/person/`) | Quaternius, Universal Animation Library | CC0 |
+| heart (`assets/heart-ct/`) | NIH 3D Print Exchange, 3DPX-007207 | CC0 |
+| human cell, `hela_vesicles.json` | OpenOrganelle / COSEM, HHMI Janelia (`jrc_hela-2`), Heinrich et al., *Nature* 2021 | **CC BY 4.0**: credit required |
+| flagellar motor | RCSB Protein Data Bank (7CGO, 8UMD, 6YKM) | CC0 |
+| neuron | NeuroMorpho.Org (`Fig1b_140312-1rm6_pyr`) | **CC BY 4.0**: credit required |
+
+Details and changes made: `assets/cell/CREDITS.md`. If you show or publish the cell scenes, keep those credits visible (the app's footer already shows them).
+
+Narration is generated with Kokoro (Apache 2.0). The braking scenes were built from a university course module that is **not** included here.
+
+## Contributing
+
+Issues and pull requests are welcome. New hand-built scenes should follow the contract in `skills/scene-authoring.md`, pass `node tools/snap.mjs <id>` without errors, and come with a `notes.md` for the teacher.

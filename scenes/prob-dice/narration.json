@@ -1,0 +1,11 @@
+{
+  "steps": [
+    "Roll two dice and add them up. Which total comes up most often? Or is every total equally likely? Make a guess.",
+    "First, what does a probability of one half really mean? Flip a coin a few times, and the fraction of heads jumps around. Keep flipping, and it settles closer and closer to one half.",
+    "A die has six faces, each with a probability of one sixth. Roll it six hundred times, and each face comes up about a hundred times.",
+    "Now two dice. List every outcome: six for the first die, times six for the second. Thirty six pairs, all equally likely. Colour each square by its total. Squares with the same total lie along a diagonal.",
+    "Slide the squares into piles by their total. Two and twelve have only one way each. Seven has six ways, the longest diagonal. So the chance of a seven is six out of thirty six: one in six.",
+    "Now roll them for real, thousands of times. The bars grow towards exactly this triangle.",
+    "Your turn. Roll the dice yourself, or try three dice, and see how the shape changes."
+  ]
+}

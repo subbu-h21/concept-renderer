@@ -1,0 +1,9 @@
+{
+  "steps": [
+    "How many people do you need in a room for an even chance that two of them share a birthday? With three hundred and sixty five days in a year, most people guess about a hundred and eighty.",
+    "The secret is to count pairs, not people. Twenty three people make two hundred and fifty three pairs. Every pair is a chance for a match.",
+    "It's easier to work out the chance that everyone is different. The second person must miss one birthday, the third must miss two, and so on. Multiply all those chances together, and by twenty three people it drops below one half.",
+    "Let's try it. Fill a room with twenty three random birthdays, and look for a shared day. Then do it again, a hundred times. About half the rooms have a match.",
+    "Your turn. Change the number of people, and press new room. With fifty people, a match is almost certain."
+  ]
+}

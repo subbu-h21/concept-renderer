@@ -1,0 +1,12 @@
+{
+  "id": "count-paths",
+  "title": "How many routes to school?",
+  "format": "sim",
+  "status": "ready",
+  "reference": true,
+  "subject": "Mathematics",
+  "level": "Class 11 to 12 + JEE (numbers toggle)",
+  "origin": "Hand-built reference",
+  "topic": "Shortest grid routes as R/U words, adding at each corner builds Pascal's triangle, and routes = (m+n)Cn",
+  "updatedAt": "2026-12-13T10:00:00.000Z"
+}

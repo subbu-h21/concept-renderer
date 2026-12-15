@@ -128,6 +128,24 @@ export interface Ctx2D extends OrganicKit {
   spring(x1: number, y1: number, x2: number, y2: number, opts?: { coils?: number; amplitude?: number; color?: string; width?: number }, parent?: Parent): { el: SVGPathElement; set(x1: number, y1: number, x2: number, y2: number): void };
   plot(opts: { x: number; y: number; w: number; h: number; xDomain: [number, number]; yDomain: [number, number]; xLabel?: string; yLabel?: string; ticks?: number }, parent?: Parent): Plot;
   flowchart(opts: { nodes: FlowNode[]; edges: FlowEdge[]; direction?: 'RIGHT' | 'DOWN'; x?: number; y?: number; w?: number; h?: number }, parent?: Parent): Promise<FlowHandle>;
+  /**
+   * A button the teacher (or a pupil at the board) clicks: "Roll 100 times", "Play again". Drawn in the scene at
+   * (x, y) = its top-left corner. `onClick` runs on a click; keep what it changes in the scene's state and draw from
+   * that state in update. Set `visible` / `enabled` from update (e.g. only in the steps that use it).
+   */
+  button(x: number, y: number, label: string, onClick: () => void, opts?: { w?: number; color?: string }, parent?: Parent): Button2D;
+  /**
+   * Make an element draggable with the mouse or a finger. The callbacks get the pointer in scene coordinates
+   * (0..1600, 0..900). Keep what they change in the scene's state and draw from it in update.
+   */
+  drag(el: SVGElement, cb: { start?(x: number, y: number): void; move(x: number, y: number): void; end?(x: number, y: number): void }): void;
+}
+
+export interface Button2D {
+  el: SVGGElement;
+  label: string;
+  visible: boolean;
+  enabled: boolean;
 }
 
 let uid = 0;
@@ -344,6 +362,78 @@ export class Engine2D {
         c.moveTo(x, y);
         self.callouts.push({ c, steps: opts.steps });
         return c;
+      },
+      button(x, y, label, onClick, opts = {}, parent) {
+        const color = opts.color ?? theme.accent;
+        const w = opts.w ?? Math.max(160, label.length * 14 + 48);
+        const g = el('g', { transform: `translate(${x},${y})`, style: 'cursor:pointer' }, parent);
+        const bg = el('rect', { width: w, height: 58, rx: 14, fill: color, 'fill-opacity': 0.16, stroke: color, 'stroke-width': 2.5 }, g);
+        const t = ctx.text(w / 2, 30, label, { size: 24, weight: 700, fill: color, anchor: 'middle' }, g);
+        t.style.pointerEvents = 'none';
+        let enabled = true;
+        let visible = true;
+        g.addEventListener('pointerenter', () => enabled && bg.setAttribute('fill-opacity', '0.32'));
+        g.addEventListener('pointerleave', () => bg.setAttribute('fill-opacity', '0.16'));
+        g.addEventListener('pointerdown', (ev) => ev.stopPropagation());
+        g.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          if (enabled && visible) onClick();
+        });
+        return {
+          el: g,
+          get label() {
+            return t.textContent ?? '';
+          },
+          set label(v: string) {
+            t.textContent = v;
+          },
+          get visible() {
+            return visible;
+          },
+          set visible(v: boolean) {
+            visible = v;
+            g.style.display = v ? '' : 'none';
+          },
+          get enabled() {
+            return enabled;
+          },
+          set enabled(v: boolean) {
+            enabled = v;
+            g.setAttribute('opacity', v ? '1' : '0.4');
+            g.style.cursor = v ? 'pointer' : 'default';
+          },
+        };
+      },
+      drag(target, cb) {
+        const toScene = (ev: PointerEvent) => {
+          const m = self.svg.getScreenCTM();
+          if (!m) return [0, 0] as const;
+          const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse());
+          return [p.x, p.y] as const;
+        };
+        let id = -1;
+        target.style.cursor = 'grab';
+        target.style.touchAction = 'none';
+        target.addEventListener('pointerdown', (ev) => {
+          if (ev.button !== 0) return;
+          ev.stopPropagation();
+          ev.preventDefault();
+          id = ev.pointerId;
+          target.setPointerCapture(id);
+          target.style.cursor = 'grabbing';
+          cb.start?.(...toScene(ev));
+        });
+        target.addEventListener('pointermove', (ev) => {
+          if (ev.pointerId === id) cb.move(...toScene(ev));
+        });
+        const end = (ev: PointerEvent) => {
+          if (ev.pointerId !== id) return;
+          id = -1;
+          target.style.cursor = 'grab';
+          cb.end?.(...toScene(ev));
+        };
+        target.addEventListener('pointerup', end);
+        target.addEventListener('pointercancel', end);
       },
       spring(x1, y1, x2, y2, opts = {}, parent) {
         const coils = opts.coils ?? 8;

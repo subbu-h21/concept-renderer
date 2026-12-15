@@ -1,0 +1,10 @@
+{
+  "steps": [
+    "Drop a ball into this board of pegs. At every peg it bounces left or right, by chance. Where will it land? And if we drop thousands of balls, what shape will the pile make?",
+    "Follow one ball. At each of the six rows it goes left or right, like flipping a coin six times. Its path is a string of lefts and rights.",
+    "To land in a bin, a ball needs a certain number of rights. Count the paths to each bin: one, six, fifteen, twenty, fifteen, six, one. That's Pascal's triangle again. The middle bins have the most paths.",
+    "Now drop lots of balls. Each path is equally likely, so the pile grows into the same shape as those path counts.",
+    "With more rows of pegs, the pile becomes a smooth bell shape. This is the normal curve. It appears whenever many small random effects add up: heights, measurement errors, exam marks.",
+    "Your turn. Change the number of rows, or tilt the pegs so balls go right more often, and watch the bell move."
+  ]
+}

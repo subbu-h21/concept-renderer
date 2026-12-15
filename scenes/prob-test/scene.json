@@ -1,0 +1,12 @@
+{
+  "id": "prob-test",
+  "title": "You tested positive. How worried should you be?",
+  "format": "sim",
+  "status": "ready",
+  "reference": true,
+  "subject": "Mathematics",
+  "level": "Class 11 to 12 + JEE (numbers toggle)",
+  "origin": "Hand-built reference",
+  "topic": "Conditional probability and Bayes' theorem with natural frequencies: 2000 people, a 95% accurate test for a 1% disease gives P(ill | positive) ≈ 16%",
+  "updatedAt": "2026-12-13T11:00:00.000Z"
+}

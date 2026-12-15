@@ -1,0 +1,12 @@
+{
+  "id": "prob-birthday",
+  "title": "Shared birthdays: 23 is enough",
+  "format": "sim",
+  "status": "ready",
+  "reference": true,
+  "subject": "Mathematics",
+  "level": "Class 11 to 12 + JEE (numbers toggle)",
+  "origin": "Hand-built reference",
+  "topic": "Birthday problem: count pairs not people, P(all different) as a product falls below 1/2 at 23, and simulated rooms",
+  "updatedAt": "2026-12-13T12:00:00.000Z"
+}

@@ -1,0 +1,36 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "steps": [
+    {
+      "file": "step-01.wav",
+      "seconds": 13.76,
+      "text": "A game show. Behind one of three doors is a car; behind the other two, goats. You pick a door. The host, who knows where the car is, opens another door to show a goat. Then he asks: do you want to switch? Does it matter?"
+    },
+    {
+      "file": "step-02.wav",
+      "seconds": 7.9,
+      "text": "Say you pick door one. The host opens door three: a goat. Two doors left. Most people think it's now fifty fifty."
+    },
+    {
+      "file": "step-03.wav",
+      "seconds": 15.54,
+      "text": "Think about your first pick. It's right one time in three. So the other two doors, together, hold the car two times in three. The host never opens the car. He simply shows you which of those two doors to take. The two thirds now sits behind one door."
+    },
+    {
+      "file": "step-04.wav",
+      "seconds": 9.56,
+      "text": "Still not sure? Imagine a hundred doors. You pick one. The host opens ninety eight goat doors, leaving just one other. Would you stick with your first guess?"
+    },
+    {
+      "file": "step-05.wav",
+      "seconds": 7.88,
+      "text": "Let's play a thousand games. Stay every time, and you win about a third of them. Switch every time, and you win about two thirds."
+    },
+    {
+      "file": "step-06.wav",
+      "seconds": 6.22,
+      "text": "Your turn. Pick a door, let the host open one, then decide whether to stay or switch. Keep score."
+    }
+  ]
+}

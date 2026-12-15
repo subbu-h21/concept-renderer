@@ -1,0 +1,11 @@
+{
+  "steps": [
+    "Electricity from a power station travels huge distances to reach your home. On the way, its voltage has to be changed, and this is the machine that does it: a transformer. Two coils of wire sit on a ring of iron. Look closely: the two coils are not connected to each other at all.",
+    "Connect the first coil, the primary, to an alternating supply. Its current keeps changing direction, so it makes a magnetic field that keeps growing, shrinking and reversing. The iron ring carries this field all the way round, through the second coil.",
+    "The field through the secondary coil keeps changing, just like the magnet moving in and out of Faraday's coil. So a voltage is induced in it, and the bulb lights. Energy has crossed the gap, with no wire joining the coils.",
+    "Now give the secondary twice as many turns as the primary. Each turn gets the same voltage, so twice the turns give twice the voltage. This is a step up transformer.",
+    "Give it half as many turns, and you get half the voltage. A step down transformer.",
+    "What about a battery? At the moment it's switched on, the field grows, and the bulb flashes. But then the current is steady, the field stops changing, and the voltage disappears. A transformer only works with alternating current.",
+    "Power stations step the voltage up to hundreds of thousands of volts, so that less energy is lost in the long cables. Near your home, transformers step it down to two hundred and thirty volts. Try changing the turns yourself."
+  ]
+}

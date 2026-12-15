@@ -1,0 +1,12 @@
+{
+  "id": "prob-dice",
+  "title": "Coins and dice: why 7?",
+  "format": "sim",
+  "status": "ready",
+  "reference": true,
+  "subject": "Mathematics",
+  "level": "Class 11 to 12 + JEE (numbers toggle)",
+  "origin": "Hand-built reference",
+  "topic": "Long-run frequency settles to probability; 36 equally likely outcomes of two dice give a triangle of totals, P(7) = 1/6",
+  "updatedAt": "2026-12-13T11:00:00.000Z"
+}

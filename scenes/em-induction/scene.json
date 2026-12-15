@@ -1,0 +1,12 @@
+{
+  "id": "em-induction",
+  "title": "Moving a magnet makes a current",
+  "format": "3d",
+  "status": "ready",
+  "reference": true,
+  "subject": "Physics",
+  "level": "Class 10 to 12 (numbers toggle)",
+  "origin": "Hand-built reference",
+  "topic": "Faraday's magnet and coil: a current flows only while the field through the coil changes; faster change, bigger current; Lenz's law",
+  "updatedAt": "2026-12-12T12:00:00.000Z"
+}

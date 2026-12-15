@@ -1,0 +1,12 @@
+{
+  "id": "count-teams",
+  "title": "Picking a team: combinations",
+  "format": "sim",
+  "status": "ready",
+  "reference": true,
+  "subject": "Mathematics",
+  "level": "Class 11 to 12 + JEE (numbers toggle)",
+  "origin": "Hand-built reference",
+  "topic": "Why nCr = nPr / r!: 60 ordered lists fall into bundles of 3! = 6, nCr = nC(n−r), handshakes as pairs",
+  "updatedAt": "2026-12-13T10:00:00.000Z"
+}

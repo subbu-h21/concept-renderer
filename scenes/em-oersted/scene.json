@@ -1,0 +1,12 @@
+{
+  "id": "em-oersted",
+  "title": "A current makes a magnetic field",
+  "format": "3d",
+  "status": "ready",
+  "reference": true,
+  "subject": "Physics",
+  "level": "Class 10 to 12 (numbers toggle)",
+  "origin": "Hand-built reference",
+  "topic": "Oersted's experiment: compasses and iron filings round a current-carrying wire, the right-hand grip rule, B = µ0 I / 2πr",
+  "updatedAt": "2026-12-12T10:00:00.000Z"
+}

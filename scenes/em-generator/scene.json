@@ -1,0 +1,12 @@
+{
+  "id": "em-generator",
+  "title": "The generator: a motor run backwards",
+  "format": "3d",
+  "status": "ready",
+  "reference": true,
+  "subject": "Physics",
+  "level": "Class 10 to 12 (numbers toggle)",
+  "origin": "Hand-built reference",
+  "topic": "AC generator with slip rings, Fleming's right-hand rule, EMF biggest when the coil is flat, split ring for DC, ε = NBAω sin θ",
+  "updatedAt": "2026-12-12T13:00:00.000Z"
+}

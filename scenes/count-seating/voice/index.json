@@ -1,0 +1,36 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "steps": [
+    {
+      "file": "step-01.wav",
+      "seconds": 8.0,
+      "text": "Five friends arrive at a row of five chairs. In how many different ways can they sit? Make a guess. Is it twenty five? Fifty?"
+    },
+    {
+      "file": "step-02.wav",
+      "seconds": 4.89,
+      "text": "Fill the chairs one at a time. Anyone can take the first chair: five choices."
+    },
+    {
+      "file": "step-03.wav",
+      "seconds": 11.65,
+      "text": "Once someone is sitting, only four are left for the second chair. Then three, then two, and the last person has no choice at all. Five times four times three times two times one."
+    },
+    {
+      "file": "step-04.wav",
+      "seconds": 12.96,
+      "text": "That's one hundred and twenty arrangements. Here they all are. Each block of twenty four starts with a different person in the first chair. We write five times four times three times two times one as five factorial."
+    },
+    {
+      "file": "step-05.wav",
+      "seconds": 13.27,
+      "text": "Now there are only three chairs. Five choices, then four, then three: sixty ways. We simply stop multiplying when the chairs run out. This is the number of permutations of five things taken three at a time."
+    },
+    {
+      "file": "step-06.wav",
+      "seconds": 8.92,
+      "text": "Your turn. Change the number of friends and chairs. Press shuffle to seat them in a random order, and see how quickly the number of arrangements grows."
+    }
+  ]
+}

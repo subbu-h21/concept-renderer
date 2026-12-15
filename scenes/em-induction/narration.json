@@ -1,0 +1,12 @@
+{
+  "steps": [
+    "A motor turns electricity into motion. In eighteen thirty one, Michael Faraday asked the reverse question: can a magnet make electricity? Here is his experiment. A coil of copper wire is connected to a meter that shows tiny currents. There is no battery anywhere. And here is a bar magnet.",
+    "With the magnet sitting still, nothing happens. Its field lines reach into the coil, but the needle stays at zero.",
+    "Now push the magnet into the coil. The needle kicks! A current flows, while the magnet is moving.",
+    "Stop the magnet inside the coil, and the needle drops back to zero. A magnet that isn't moving makes no current, even right inside the coil.",
+    "Pull it out again, and the needle kicks the other way. The current flows backwards.",
+    "Move it slowly, and the needle hardly moves. Move it quickly, and it swings much further. The faster the field through the coil changes, the bigger the current. This is electromagnetic induction.",
+    "There's a catch. As the north pole comes in, the current turns the end of the coil into a north pole, which pushes back. Pull it out, and that end becomes a south pole, pulling it back. Either way, you have to push. Your work becomes electrical energy.",
+    "Now it's your turn. Grab the magnet and move it in and out of the coil. Try it slowly, then quickly, and then hold it still. More turns of wire, or a stronger magnet, also give a bigger current."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "prob-galton",
+  "title": "The Galton board: from coin flips to the bell curve",
+  "format": "sim",
+  "status": "ready",
+  "reference": true,
+  "subject": "Mathematics",
+  "level": "Class 11 to 12 + JEE (numbers toggle)",
+  "origin": "Hand-built reference",
+  "topic": "Galton board: each path is a string of coin flips, path counts are Pascal's triangle, the pile is binomial and becomes the normal curve",
+  "updatedAt": "2026-12-13T12:30:00.000Z"
+}

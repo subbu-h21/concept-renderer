@@ -10,3 +10,11 @@ lessons/
 # Blender fluid bakes: caches and raw frames are large and regenerable (tools/blender/bake_heart.py)
 assets/*/bake/
 assets/*/render/
+
+# local machine settings and downloads (see README: Narration)
+voice.config.json
+models/
+# personal helper for the author's process manager
+tools/_restart.mjs
+# course material and uploaded PDFs stay private
+/*.pdf

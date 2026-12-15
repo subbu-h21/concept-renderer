@@ -1,0 +1,36 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "steps": [
+    {
+      "file": "step-01.wav",
+      "seconds": 11.73,
+      "text": "Every morning, Arjun walks to school through a grid of streets. He only ever walks right or up, never back. School is four blocks right and three blocks up. How many different shortest routes are there?"
+    },
+    {
+      "file": "step-02.wav",
+      "seconds": 7.31,
+      "text": "Here are a few routes. Write each one as a string of moves. Every route is four rights and three ups, just in a different order."
+    },
+    {
+      "file": "step-03.wav",
+      "seconds": 13.8,
+      "text": "Counting them one by one is slow. Instead, at each corner, write how many ways there are to reach it. You can only arrive from the left or from below, so add those two numbers. Fill in the whole grid, and school gets thirty five."
+    },
+    {
+      "file": "step-04.wav",
+      "seconds": 6.01,
+      "text": "Tilt the grid, and these numbers are Pascal's triangle. Each number is the sum of the two above it."
+    },
+    {
+      "file": "step-05.wav",
+      "seconds": 9.51,
+      "text": "Here's why it's a choose number. A route is seven moves. Pick which three of the seven are ups, and the rest must be rights. Seven choose three: thirty five."
+    },
+    {
+      "file": "step-06.wav",
+      "seconds": 5.72,
+      "text": "Your turn. Change the size of the grid, and press random route to send Arjun a different way."
+    }
+  ]
+}

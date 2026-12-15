@@ -1,0 +1,41 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "steps": [
+    {
+      "file": "step-01.wav",
+      "seconds": 12.18,
+      "text": "A test for a disease is ninety five percent accurate. One person in a hundred has the disease. You test positive. What is the chance that you really have it? Most people say ninety five percent."
+    },
+    {
+      "file": "step-02.wav",
+      "seconds": 6.09,
+      "text": "Picture two thousand people. One in a hundred has the disease: that's twenty people, shown in red."
+    },
+    {
+      "file": "step-03.wav",
+      "seconds": 5.34,
+      "text": "Test everyone. Of the twenty who are ill, the test catches nineteen. One is missed."
+    },
+    {
+      "file": "step-04.wav",
+      "seconds": 7.98,
+      "text": "But the test is also wrong for five percent of the healthy people. Five percent of nineteen eighty is ninety nine false alarms."
+    },
+    {
+      "file": "step-05.wav",
+      "seconds": 10.26,
+      "text": "Now gather everyone who tested positive: nineteen who are ill, and ninety nine who are not. Only nineteen of one hundred and eighteen. About sixteen percent."
+    },
+    {
+      "file": "step-06.wav",
+      "seconds": 14.22,
+      "text": "The disease is rare, so the healthy crowd is huge, and even a small error rate in it swamps the real cases. That's why doctors test again. Test the positives a second time, and now most of those left are really ill."
+    },
+    {
+      "file": "step-07.wav",
+      "seconds": 6.37,
+      "text": "Your turn. Change how common the disease is, and how accurate the test is, and watch the answer move."
+    }
+  ]
+}

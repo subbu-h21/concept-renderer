@@ -2,6 +2,8 @@
   "name": "concept-renderer",
   "private": true,
   "version": "0.1.0",
+  "license": "MIT",
+  "description": "Interactive, teacher-controlled 3D and 2D lesson scenes, hand-built or generated from a PDF with Claude.",
   "type": "module",
   "scripts": {
     "dev": "node server/index.mjs",

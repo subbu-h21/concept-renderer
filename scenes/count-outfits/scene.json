@@ -1,0 +1,12 @@
+{
+  "id": "count-outfits",
+  "title": "How many outfits? The multiplication principle",
+  "format": "sim",
+  "status": "ready",
+  "reference": true,
+  "subject": "Mathematics",
+  "level": "Class 11 to 12 + JEE (numbers toggle)",
+  "origin": "Hand-built reference",
+  "topic": "Multiplication principle: a tree of choices, the grid as an area, add for either/or and multiply for one choice after another",
+  "updatedAt": "2026-12-13T10:00:00.000Z"
+}

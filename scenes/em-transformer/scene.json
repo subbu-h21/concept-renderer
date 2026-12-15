@@ -1,0 +1,12 @@
+{
+  "id": "em-transformer",
+  "title": "The transformer",
+  "format": "3d",
+  "status": "ready",
+  "reference": true,
+  "subject": "Physics",
+  "level": "Class 10 to 12 (numbers toggle)",
+  "origin": "Hand-built reference",
+  "topic": "Two coils on a laminated iron core: a changing field induces a voltage in the secondary, Vs/Vp = Ns/Np, step-up and step-down, why DC does not work",
+  "updatedAt": "2026-12-12T14:00:00.000Z"
+}

@@ -4,6 +4,9 @@
 //
 // Forward (the way the car drives) is -z, up the screen. Blue bar = left wheel, orange bar = right wheel.
 // One rule drives everything:  pin = (left + right) / 2,  gear angle = (right - left) / (2 × gear radius).
+// In steps 1–4 the teacher can grab the push handle (ctx.draggable) and move the pin by hand. Each step keeps its
+// own rule for how the pin's travel splits between the bars: equal (driving straight), blue held (orange goes twice
+// as far), or blue slowed (whatever blue loses, orange gains).
 
 const M = 0.12; // module (tooth size)
 const GEAR_T = 12, RING_T = 24;
@@ -182,15 +185,16 @@ export default {
       l: ctx.label(at(-X_BACK, HH, 2.4), 'Left wheel’s bar', { steps: [0, 1], offset: [-130, -30], color: BL }),
       r: ctx.label(at(X_BACK, HH, 2.4), 'Right wheel’s bar', { steps: [0, 1], offset: [130, -20], color: OR }),
       g: ctx.label(at(0.5, 0.2, 0, unitA), 'Gear, free to spin', { steps: [0, 1], offset: [170, -120] }),
-      p: ctx.label(at(0, 0.55, 2.4, unitA), 'Push here', { steps: [0, 1, 2, 3], offset: [70, 70], color: theme.accent }),
+      p: ctx.label(at(0, 0.55, 2.4, unitA), 'Push here: drag it', { steps: [0, 1, 2, 3], offset: [70, 70], color: theme.accent }),
       held: ctx.label(clamp, 'Held still', { steps: [2], offset: [-120, 30], color: '#ff8d85' }),
-      al: ctx.label(tipL, '', { steps: [1, 2, 3], offset: [-110, -30], color: BL }),
-      ar: ctx.label(tipR, '', { steps: [1, 2, 3], offset: [110, -30], color: OR }),
+      al: ctx.label(tipL, '', { steps: [0, 1, 2, 3], offset: [-110, -30], color: BL }),
+      ar: ctx.label(tipR, '', { steps: [0, 1, 2, 3], offset: [110, -30], color: OR }),
       hoop: ctx.label(at(0, 0.46, 0), 'The engine turns this', { steps: [5], offset: [-150, -60], color: theme.accent }),
       wl: ctx.label(at(-3.75, -3.1, 0.4), '', { steps: [5], offset: [-30, 60], color: BL }),
       wr: ctx.label(at(3.75, -3.1, 0.4), '', { steps: [5], offset: [-60, 50], color: OR }),
     };
-    return { left, right, carrier, gearA, gearB, unitA, unitB, pin, crossPin, handle, hoop, wheels, clamp, arrows, L, tipL, tipR, A: { c: 0, d: 0 } };
+    const drag = ctx.draggable(handle, { axis: [0, 0, -1], min: 0, max: 2.0, steps: [0, 1, 2, 3] });
+    return { drag, left, right, carrier, gearA, gearB, unitA, unitB, pin, crossPin, handle, hoop, wheels, clamp, arrows, L, tipL, tipR, A: { c: 0, d: 0 } };
   },
 
   update(ctx, s, f) {
@@ -202,9 +206,19 @@ export default {
     const END = [[0, 0], [1.6, 1.6], [0, 1.9], [0.9, 2.1], [0, 0], [0, 0]];
     const prev = END[Math.max(f.step - 1, 0)], end = END[f.step];
     const back = 1 - smooth(sec / 0.9); // return to the start first
-    const out = f.step === 0 || f.step > 3 ? 0 : smooth((sec - 1.4) / 4.6);
+    let out = f.step === 0 || f.step > 3 ? 0 : smooth((sec - 1.4) / 4.6);
     const val = (i) => (f.step === 0 ? 0 : prev[i] * back + end[i] * out);
-    const dl = val(0), dr = val(1), c = (dl + dr) / 2;
+    let dl = val(0), dr = val(1), c = (dl + dr) / 2;
+    // pushed by hand: the pin goes where the hand puts it, and this step's rule shares that out between the bars
+    const SPLIT = [[1, 1], [1, 1], [0, 2], [0.6, 1.4]]; // [left, right] travel per unit of pin travel
+    if (s.drag.touched && f.step <= 3) {
+      c = s.drag.value;
+      dl = SPLIT[f.step][0] * c;
+      dr = SPLIT[f.step][1] * c;
+      out = 1;
+    } else {
+      s.drag.value = Math.min(Math.max(c, 0), 2.0);
+    }
 
     // ---- bending into rings (step 4), then turning (step 5)
     const bend = f.step < 4 ? 0 : f.step === 4 ? smooth((sec - 1.6) / 4.2) : 1;
@@ -225,6 +239,27 @@ export default {
     s.gearA.turn.rotation.z = spin;
     s.gearB.turn.rotation.z = spin;
 
+    // ---- sound: a tick for every tooth that meshes (only when the gear turns against the bars) and a low rumble while
+    // the bars slide. Speeds are measured in real time, so it follows the teacher's hand as well as the script.
+    const now = performance.now() / 1000;
+    const rdt = Math.min(Math.max(now - (s.tNow ?? now), 0), 0.1);
+    s.tNow = now;
+    if (rdt > 0) {
+      const jump = Math.abs(dl - (s.pdl ?? dl)) > 0.6 || Math.abs(dr - (s.pdr ?? dr)) > 0.6; // a step change, not motion
+      const k = Math.min(1, rdt / 0.06);
+      s.vl = (s.vl ?? 0) + ((jump ? 0 : (dl - (s.pdl ?? dl)) / rdt) - (s.vl ?? 0)) * k;
+      s.vr = (s.vr ?? 0) + ((jump ? 0 : (dr - (s.pdr ?? dr)) / rdt) - (s.vr ?? 0)) * k;
+    }
+    s.pdl = dl;
+    s.pdr = dr;
+    const pitchP = Math.PI * M; // tooth spacing along a bar
+    const ringRate = f.step === 5 ? Math.abs(w * steer) * RR : 0; // rings turning against each other (last step)
+    const meshRate = (Math.abs(s.vr - s.vl) / 2 + ringRate) / pitchP; // teeth per second at each contact
+    ctx.sound.gear('mesh-left').set(meshRate > 0.15 ? 0.9 : 0, meshRate, -0.45);
+    ctx.sound.gear('mesh-right').set(meshRate > 0.15 ? 0.9 : 0, meshRate, 0.45);
+    const slideV = Math.max(Math.abs(s.vl), Math.abs(s.vr));
+    ctx.sound.slide('bars').set(f.step <= 3 ? Math.min(0.55, slideV * 0.35) : 0, 0.8 + Math.min(slideV, 3) * 0.2, 0);
+
     // ---- what shows when
     const ringK = f.step < 4 ? 0 : f.step === 4 ? smooth((sec - 5) / 1.5) : 1;
     s.handle.visible = f.step < 4 || (f.step === 4 && sec < 1.2);
@@ -244,7 +279,7 @@ export default {
     s.clamp.scale.setScalar(Math.max(clampK, 0.01));
 
     // ---- arrows and distances
-    const show = f.step >= 1 && f.step <= 3;
+    const show = (f.step >= 1 && f.step <= 3) || (f.step === 0 && s.drag.touched);
     const xs = [-(X_BACK + 0.45), 0, X_BACK + 0.45];
     [dl, c, dr].forEach((d, i) => {
       const on = show && out > 0.02 && d > 0.05 && i !== 1;

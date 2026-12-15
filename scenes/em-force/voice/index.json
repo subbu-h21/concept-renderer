@@ -1,0 +1,41 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "steps": [
+    {
+      "file": "step-01.wav",
+      "seconds": 16.91,
+      "text": "A magnet can push on a wire that carries a current. Here is a classic experiment. A light aluminium rod hangs on two thin wires, between the poles of a horseshoe magnet. The north pole is below, the south pole above. The switch is open, so no current flows."
+    },
+    {
+      "file": "step-02.wav",
+      "seconds": 6.26,
+      "text": "Between the poles, the magnetic field goes straight up, from north to south. The rod lies right across it."
+    },
+    {
+      "file": "step-03.wav",
+      "seconds": 10.97,
+      "text": "Close the switch. A current flows along the rod, from left to right, and the rod swings outwards, out of the magnet. Something is pushing it: the magnetic field pushes on the current."
+    },
+    {
+      "file": "step-04.wav",
+      "seconds": 13.58,
+      "text": "Which way does the push go? Use your left hand, with three fingers at right angles. Point your first finger along the field, and your second finger along the current. Your thumb shows the motion. This is Fleming's left hand rule."
+    },
+    {
+      "file": "step-05.wav",
+      "seconds": 7.21,
+      "text": "Now turn the battery round, so the current flows the other way. The push reverses, and the rod swings into the magnet."
+    },
+    {
+      "file": "step-06.wav",
+      "seconds": 7.08,
+      "text": "Now turn the magnet over as well, so the field points down. The push reverses again, and the rod swings back out."
+    },
+    {
+      "file": "step-07.wav",
+      "seconds": 7.75,
+      "text": "A bigger current, or a stronger magnet, gives a bigger push. Try the sliders. This push is what turns every electric motor."
+    }
+  ]
+}

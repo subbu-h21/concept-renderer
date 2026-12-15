@@ -71,8 +71,40 @@ export interface Ctx3D {
    * switches labels and readouts to big, bright ones for young pupils (use with a light background).
    */
   look(o: { background?: [THREE.ColorRepresentation, THREE.ColorRepresentation]; ground?: boolean; bloom?: number; light?: number; ao?: boolean; classroom?: boolean }): void;
-  /** Live sound effects (skids). Set levels every frame from the scene state; see sound.ts. */
+  /** Live sound effects (skids, gear teeth, sliding metal). Set levels every frame from the scene state; see sound.ts. */
   sound: Sound;
+  /**
+   * Let the teacher grab `obj` (or any part of it) with the mouse or a finger and slide it along `axis` (world
+   * direction). The engine only turns the hand's movement into a number: `drag.value`, kept between `min` and `max`.
+   * In update: while `drag.touched` is false, write the scripted position into `drag.value` (so a grab starts from
+   * where the object is); once it is true (the object has been grabbed in this step), read `drag.value` and place the
+   * object from it. `drag.velocity` is the hand's speed along the axis (units per real second, smoothed; 0 when let go).
+   * `steps` limits grabbing to those steps (default: all). `touched` resets when the step changes.
+   */
+  draggable(obj: THREE.Object3D, opts: { axis: Vec3; min: number; max: number; steps?: number[] }): Drag;
+}
+
+export interface Drag {
+  value: number;
+  /** Being held right now. */
+  readonly held: boolean;
+  /** Grabbed at some point during the current step. */
+  readonly touched: boolean;
+  /** Units per second along the axis while held (smoothed), easing to 0 once let go. */
+  readonly velocity: number;
+}
+
+interface DragImpl extends Drag {
+  obj: THREE.Object3D;
+  axis: THREE.Vector3;
+  min: number;
+  max: number;
+  steps?: number[];
+  held: boolean;
+  touched: boolean;
+  velocity: number;
+  step: number;
+  last: number;
 }
 
 export interface Clip {
@@ -110,6 +142,10 @@ export class Engine3D {
   private key = new THREE.DirectionalLight(0xfff4e8, 3.2);
   private ground!: THREE.Mesh;
   private lastStepForCamera = -1;
+  private drags: DragImpl[] = [];
+  private grab: { d: DragImpl; plane: THREE.Plane; start: THREE.Vector3; v0: number; id: number } | null = null;
+  private cameraLocked = false;
+  private curStep = 0;
 
   constructor(private container: HTMLElement, private def: SceneDef<Ctx3D>, private opts: EngineOptions) {
     this.labels = new LabelLayer(container);
@@ -173,7 +209,13 @@ export class Engine3D {
       camera: this.camera,
       clip: (src) => this.makeClip(src),
       lockCamera: (on) => {
-        this.controls.enabled = !on;
+        this.cameraLocked = on;
+        this.controls.enabled = !on && !this.grab;
+      },
+      draggable: (obj, o) => {
+        const d: DragImpl = { obj, axis: new THREE.Vector3(...o.axis).normalize(), min: o.min, max: o.max, steps: o.steps, value: o.min, held: false, touched: false, velocity: 0, step: -1, last: o.min };
+        this.drags.push(d);
+        return d;
       },
       sound,
       look: (o) => {
@@ -193,6 +235,7 @@ export class Engine3D {
     };
 
     this.state = await this.def.setup(this.ctx);
+    if (this.drags.length && !this.opts.snap) this.listenForDrags();
     this.fitStage();
     if (this.opts.quality === 'high') this.buildPipeline();
     this.resize();
@@ -359,6 +402,99 @@ export class Engine3D {
     return clip;
   }
 
+  // ---------------------------------------------------------------- dragging objects (ctx.draggable)
+
+  private ray = new THREE.Raycaster();
+  private pointerRay(ev: PointerEvent) {
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    const ndc = new THREE.Vector2(((ev.clientX - rect.left) / rect.width) * 2 - 1, -((ev.clientY - rect.top) / rect.height) * 2 + 1);
+    this.camera.updateMatrixWorld();
+    this.ray.setFromCamera(ndc, this.camera);
+    return this.ray.ray;
+  }
+
+  /** The draggable under the pointer (only those allowed in this step), with the point hit. */
+  private pick(ev: PointerEvent) {
+    const live = this.drags.filter((d) => !d.steps || d.steps.includes(this.curStep));
+    if (!live.length) return null;
+    this.pointerRay(ev);
+    let best: { d: DragImpl; point: THREE.Vector3; dist: number } | null = null;
+    for (const d of live) {
+      if (!d.obj.visible) continue;
+      const hit = this.ray.intersectObject(d.obj, true).find((h) => (h.object as THREE.Mesh).isMesh && !(h.object as any).isInstancedMesh);
+      if (hit && (!best || hit.distance < best.dist)) best = { d, point: hit.point.clone(), dist: hit.distance };
+    }
+    return best;
+  }
+
+  private listenForDrags() {
+    const canvas = this.renderer.domElement;
+    // capture on the container, so a grab is seen before the camera controls (on the canvas) start an orbit
+    this.container.addEventListener(
+      'pointerdown',
+      (ev) => {
+        if (ev.button !== 0) return;
+        const hit = this.pick(ev);
+        if (!hit) return;
+        ev.stopPropagation();
+        ev.preventDefault();
+        // drag in the plane that contains the axis through the grab point and faces the camera as much as it can
+        const view = this.camera.getWorldDirection(new THREE.Vector3());
+        const n = view.clone().addScaledVector(hit.d.axis, -view.dot(hit.d.axis));
+        if (n.lengthSq() < 1e-6) n.copy(this.camera.up);
+        const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(n.normalize(), hit.point);
+        this.grab = { d: hit.d, plane, start: hit.point, v0: hit.d.value, id: ev.pointerId };
+        hit.d.held = hit.d.touched = true;
+        sound.setHand(true);
+        hit.d.last = hit.d.value;
+        this.controls.enabled = false;
+        canvas.style.cursor = 'grabbing';
+        try {
+          canvas.setPointerCapture(ev.pointerId);
+        } catch {}
+      },
+      { capture: true },
+    );
+    canvas.addEventListener('pointermove', (ev) => {
+      if (this.grab && ev.pointerId === this.grab.id) {
+        const p = this.pointerRay(ev).intersectPlane(this.grab.plane, new THREE.Vector3());
+        if (p) {
+          const g = this.grab;
+          g.d.value = Math.min(g.d.max, Math.max(g.d.min, g.v0 + p.sub(g.start).dot(g.d.axis)));
+        }
+        return;
+      }
+      if (ev.buttons) return; // orbiting the camera
+      canvas.style.cursor = this.pick(ev) ? 'grab' : '';
+    });
+    const release = (ev: PointerEvent) => {
+      if (!this.grab || ev.pointerId !== this.grab.id) return;
+      this.grab.d.held = false;
+      this.grab = null;
+      sound.setHand(false);
+      this.controls.enabled = !this.cameraLocked;
+      canvas.style.cursor = '';
+    };
+    canvas.addEventListener('pointerup', release);
+    canvas.addEventListener('pointercancel', release);
+  }
+
+  /** Per frame: reset drags when the step changes, and measure the hand's speed in real time. */
+  private updateDrags(step: number, dt: number) {
+    this.curStep = step;
+    for (const d of this.drags) {
+      if (d.step !== step) {
+        d.step = step;
+        if (!d.held) d.touched = false;
+      }
+      if (dt <= 0) continue;
+      const raw = d.held ? (d.value - d.last) / dt : 0;
+      d.velocity += (raw - d.velocity) * Math.min(1, dt / 0.07);
+      if (!d.held && Math.abs(d.velocity) < 1e-3) d.velocity = 0;
+      d.last = d.value;
+    }
+  }
+
   resize() {
     const w = this.container.clientWidth || 1280;
     const h = this.container.clientHeight || 720;
@@ -389,6 +525,7 @@ export class Engine3D {
 
   render(f: Frame, dt: number) {
     this.selected.length = 0;
+    if (this.drags.length) this.updateDrags(f.step, this.opts.snap ? 0 : dt);
     sound.beginFrame();
     this.def.update(this.ctx, this.state, f);
     sound.endFrame();

@@ -1,0 +1,10 @@
+{
+  "steps": [
+    "Every morning, Arjun walks to school through a grid of streets. He only ever walks right or up, never back. School is four blocks right and three blocks up. How many different shortest routes are there?",
+    "Here are a few routes. Write each one as a string of moves. Every route is four rights and three ups, just in a different order.",
+    "Counting them one by one is slow. Instead, at each corner, write how many ways there are to reach it. You can only arrive from the left or from below, so add those two numbers. Fill in the whole grid, and school gets thirty five.",
+    "Tilt the grid, and these numbers are Pascal's triangle. Each number is the sum of the two above it.",
+    "Here's why it's a choose number. A route is seven moves. Pick which three of the seven are ups, and the rest must be rights. Seven choose three: thirty five.",
+    "Your turn. Change the size of the grid, and press random route to send Arjun a different way."
+  ]
+}

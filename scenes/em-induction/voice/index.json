@@ -1,0 +1,46 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "steps": [
+    {
+      "file": "step-01.wav",
+      "seconds": 19.0,
+      "text": "A motor turns electricity into motion. In eighteen thirty one, Michael Faraday asked the reverse question: can a magnet make electricity? Here is his experiment. A coil of copper wire is connected to a meter that shows tiny currents. There is no battery anywhere. And here is a bar magnet."
+    },
+    {
+      "file": "step-02.wav",
+      "seconds": 6.91,
+      "text": "With the magnet sitting still, nothing happens. Its field lines reach into the coil, but the needle stays at zero."
+    },
+    {
+      "file": "step-03.wav",
+      "seconds": 5.84,
+      "text": "Now push the magnet into the coil. The needle kicks! A current flows, while the magnet is moving."
+    },
+    {
+      "file": "step-04.wav",
+      "seconds": 8.84,
+      "text": "Stop the magnet inside the coil, and the needle drops back to zero. A magnet that isn't moving makes no current, even right inside the coil."
+    },
+    {
+      "file": "step-05.wav",
+      "seconds": 4.62,
+      "text": "Pull it out again, and the needle kicks the other way. The current flows backwards."
+    },
+    {
+      "file": "step-06.wav",
+      "seconds": 12.01,
+      "text": "Move it slowly, and the needle hardly moves. Move it quickly, and it swings much further. The faster the field through the coil changes, the bigger the current. This is electromagnetic induction."
+    },
+    {
+      "file": "step-07.wav",
+      "seconds": 15.03,
+      "text": "There's a catch. As the north pole comes in, the current turns the end of the coil into a north pole, which pushes back. Pull it out, and that end becomes a south pole, pulling it back. Either way, you have to push. Your work becomes electrical energy."
+    },
+    {
+      "file": "step-08.wav",
+      "seconds": 12.03,
+      "text": "Now it's your turn. Grab the magnet and move it in and out of the coil. Try it slowly, then quickly, and then hold it still. More turns of wire, or a stronger magnet, also give a bigger current."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "em-force",
+  "title": "A magnet pushes on a current",
+  "format": "3d",
+  "status": "ready",
+  "reference": true,
+  "subject": "Physics",
+  "level": "Class 10 to 12 (numbers toggle)",
+  "origin": "Hand-built reference",
+  "topic": "A current-carrying rod in a magnet's field is pushed sideways: Fleming's left-hand rule and F = BIL",
+  "updatedAt": "2026-12-12T11:00:00.000Z"
+}

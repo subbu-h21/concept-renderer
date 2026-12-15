@@ -46,6 +46,13 @@ A heart built from rectangles with bead "blood" is a failure even if it is anato
 - `ctx.callout(x, y, text, { dx, dy, steps, color }, parent)` → `{ text, opacity, moveTo(x, y) }`: label with leader line. `steps` shows it only in those steps (auto-fade). `dx < 0` puts the text to the left of the line's end (end-anchored). Call `moveTo` each frame for moving parts.
 - `ctx.plot(...)` and `ctx.flowchart(...)`: see scene-sim.md and scene-flow.md.
 
+## Interaction (let the class try it)
+- `ctx.button(x, y, label, onClick, { w, color })` → `{ label, visible, enabled }`: a clickable button drawn in the scene (Roll 100, Shuffle, Play again). Keep what `onClick` changes in the scene's state and draw from that state in `update`; set `visible` from `update` so it shows only in the steps that use it.
+- `ctx.drag(el, { start(x, y), move(x, y), end(x, y) })`: make an SVG element draggable; the callbacks get scene coordinates (0–1600, 0–900).
+- Any SVG element can take a click listener in `setup` (`g.addEventListener('click', …)`, e.g. the doors in `prob-montyhall`). A hidden layer (`opacity 0`) still catches clicks: give it `style.display = 'none'` while it is hidden.
+- Random trials that play out in a step must be **repeatable**: use a seeded generator and make the number of trials a function of the time spent in the step (see `prob-dice`, `prob-galton`). The teacher's own clicks may use `Math.random()`.
+- Reference scenes: `count-outfits`, `count-seating`, `count-teams`, `count-paths`, `prob-dice`, `prob-test`, `prob-montyhall`, `prob-birthday`, `prob-galton`. Each one opens with a question the class guesses before the picture answers it.
+
 ## Checking motion
 Snapshots freeze time, so you can't judge flowing liquid from them. Run `node tools/record.mjs <sceneId> <step> 4 250` to capture real-playback frames of a step and look at them: surges should travel, and the eye should read "liquid moving", not "dots moving".
 

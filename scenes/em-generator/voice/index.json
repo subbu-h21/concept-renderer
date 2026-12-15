@@ -1,0 +1,41 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "steps": [
+    {
+      "file": "step-01.wav",
+      "seconds": 16.08,
+      "text": "A moving magnet near a coil makes a current. A generator does it non stop. It's built just like the motor: a coil between the poles of a magnet. But instead of a battery, there's a handle to turn the coil, two slip rings and brushes to collect the current, and a bulb."
+    },
+    {
+      "file": "step-02.wav",
+      "seconds": 7.21,
+      "text": "Turn the handle. As the coil spins, its sides cut through the magnetic field, and a current flows. The bulb lights up."
+    },
+    {
+      "file": "step-03.wav",
+      "seconds": 11.88,
+      "text": "Which way does the current flow? Use your right hand this time. First finger along the field, thumb along the motion of the wire. Your second finger shows the current. This is Fleming's right hand rule."
+    },
+    {
+      "file": "step-04.wav",
+      "seconds": 12.19,
+      "text": "Watch the screen. When the coil is flat, its sides cut straight across the field, and the voltage is biggest. When the coil is upright, the sides move along the field, and the voltage drops to zero."
+    },
+    {
+      "file": "step-05.wav",
+      "seconds": 13.71,
+      "text": "Every half turn, each side starts moving the other way, so the current reverses. This is alternating current, A C. The slip rings keep each end of the coil joined to the same wire, so the reversals reach the bulb."
+    },
+    {
+      "file": "step-06.wav",
+      "seconds": 14.6,
+      "text": "Now swap the slip rings for a split ring, like the motor's. The connections swap every half turn, just as the current reverses, so the current in the bulb always flows the same way. This is a D C generator, called a dynamo."
+    },
+    {
+      "file": "step-07.wav",
+      "seconds": 13.66,
+      "text": "Turn it faster, use a stronger magnet, or more turns of wire, and the voltage rises. In a power station, the current reverses one hundred times every second. That is fifty hertz, the mains frequency in India."
+    }
+  ]
+}

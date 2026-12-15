@@ -1,0 +1,10 @@
+# A current makes a magnetic field: teacher notes
+
+1. **Oersted's experiment.** A copper wire stands upright through a card, with six compasses around it. The switch is open, so every needle points north (the grey arrow on the card). *Ask:* "What will happen to the needles when a current flows?"
+2. **Switch on.** A current flows up the wire and every needle swings round, so they point around the wire. *Ask:* "Is anything magnetic touching the needles?" (No: only the current has changed.)
+3. **Field lines are circles.** Iron filings, tapped gently, line up in circles round the wire. *Ask:* "What would the filings look like around a bar magnet?"
+4. **Right-hand grip rule.** The symbol stands beside the wire: thumb along the current, fingers curling the way the field goes (anticlockwise seen from above, for a current flowing up). *Ask:* "Look down on a wire whose current comes up towards you. Which way does the field go round?"
+5. **Reverse the current.** The battery is turned round, the current flows down, and every needle turns right round. The filings stay as they are. *Ask:* "Why can't iron filings tell you the direction of the field?"
+6. **Strong near, weaker further out.** A second ring of compasses at twice the distance leans more towards north. Drag the current down to 2 A: the outer ring turns almost back to north while the inner ring still points round the wire. With **Show the numbers** on: B = µ0 I / 2πr, the field at both rings, and the Earth's 40 µT.
+
+The physics behind the picture: each needle and filing points along the sum of the wire's field and the Earth's horizontal field (taken as 40 µT, about right for India). Scale: the inner ring is 1.0 cm from the wire, the outer ring 2.1 cm. The default 10 A is a large current, as used in a demonstration with a thick wire and a low-voltage supply. Keep it on only for a moment, and keep the return lead well away from the card. The filings show the field at the current they were tapped at. Needles swing faster than real damped compasses.

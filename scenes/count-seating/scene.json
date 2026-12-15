@@ -1,0 +1,12 @@
+{
+  "id": "count-seating",
+  "title": "Five friends, five chairs: permutations",
+  "format": "sim",
+  "status": "ready",
+  "reference": true,
+  "subject": "Mathematics",
+  "level": "Class 11 to 12 + JEE (numbers toggle)",
+  "origin": "Hand-built reference",
+  "topic": "Filling chairs one at a time gives n × (n−1) × …: factorials, all 120 seatings, and nPr when the chairs run out",
+  "updatedAt": "2026-12-13T10:00:00.000Z"
+}

@@ -1,0 +1,10 @@
+{
+  "steps": [
+    "In eighteen twenty, during a lecture, the Danish professor Hans Christian Oersted noticed something strange. Here is his experiment. A copper wire goes straight down through a card, with a ring of small compasses around it. The switch is open, so every needle points north.",
+    "Close the switch, and a current flows up the wire. Every needle swings round. They no longer point north. They point around the wire, in a circle.",
+    "Now take the compasses away, sprinkle iron filings on the card, and tap it gently. The filings line up in circles too. A current makes a magnetic field, and its field lines are circles around the wire.",
+    "Which way does the field go round? Use your right hand. Point your thumb the way the current flows, and curl your fingers. Your fingers curl the way the field goes. This is the right hand grip rule.",
+    "Now turn the battery round, so the current flows down the wire instead. Every needle turns right round: the field has reversed. The iron filings don't change at all. They show the shape of the field, but not its direction.",
+    "Close to the wire, the field is strong. Further out, it gets weaker, and the Earth's own field starts to win. Try a smaller current, and watch the outer compasses turn back towards north."
+  ]
+}

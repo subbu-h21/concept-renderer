@@ -1,0 +1,11 @@
+{
+  "steps": [
+    "Here's a question. Riya has three shirts and four pairs of trousers. How many different outfits can she make? Take a guess before we work it out. Many people say seven.",
+    "First, she chooses a shirt. That's three choices, so the tree splits into three branches.",
+    "Now, for each shirt, she chooses trousers. Every shirt branch splits into four. Count the ends of the branches: twelve outfits. Three groups of four. Three times four.",
+    "Lay the same outfits out in a grid. Shirts down the side, trousers across the top. Three rows of four make twelve: the area of the rectangle.",
+    "Now add two pairs of shoes. Every one of the twelve outfits splits in two. Twenty four. Each new choice multiplies.",
+    "So when do we add? Adding is for either, or. Choose one top, from three shirts or two kurtas, and there are five choices. Multiplying is for one choice after another: a top, then trousers, then shoes.",
+    "Your turn. Change the numbers and watch the tree grow. The number of outfits is always the product of the choices at each stage."
+  ]
+}
